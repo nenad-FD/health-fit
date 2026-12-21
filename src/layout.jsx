@@ -4,11 +4,12 @@ import { alpha } from '@mui/material/styles';
 import { Badge, Box, Button, ButtonBase, Dialog, Divider, Drawer, IconButton, InputAdornment, List, ListItemButton, Menu, MenuItem, Popover, Stack, TextField, Tooltip, Typography } from '@mui/material';
 import { go, useStore } from './store';
 import { Face, Icon, Label, fmt, full } from './ui';
+import { GOODS } from './features';
 
 export const ROLES = {
   super: { label: 'Super admin', home: 'admini', who: { first: 'Goran', last: 'Vasić', email: 'goran.vasic@example.com' }, nav: [['Upravljanje', [['admini', 'Administratori', 'solar:shield-user-bold-duotone']]]] },
-  admin: { label: 'Admin', home: 'klijenti', who: { first: 'Maja', last: 'Savić', email: 'maja.savic@example.com' }, nav: [['Praksa', [['klijenti', 'Klijenti', 'solar:users-group-rounded-bold-duotone'], ['programi', 'Programi', 'solar:notebook-bold-duotone'], ['preparati', 'Preparati', 'ph:pill-duotone'], ['proizvodi', 'Prirodni proizvodi', 'ph:hand-soap-duotone']]]] },
-  client: { label: 'Klijent', home: 'portal', who: { first: 'Jelena', last: 'Marković', email: 'jelena.markovic@example.com' }, nav: [['Moj prostor', [['portal', 'Moj plan', 'ph:list-checks-duotone'], ['portal-ishrana', 'Ishrana', 'ph:fork-knife-duotone'], ['portal-namirnice', 'Namirnice', 'ph:orange-duotone'], ['portal-dom', 'Moj dom', 'ph:house-line-duotone'], ['portal-pregledi', 'Moji pregledi', 'solar:heart-pulse-bold-duotone']]]] },
+  admin: { label: 'Admin', home: 'klijenti', who: { first: 'Maja', last: 'Savić', email: 'maja.savic@example.com' }, nav: [['Praksa', [['klijenti', 'Klijenti', 'solar:users-group-rounded-bold-duotone'], ['programi', 'Programi', 'solar:notebook-bold-duotone'], ['preparati', 'Preparati', 'ph:pill-duotone'], GOODS && ['proizvodi', 'Prirodni proizvodi', 'ph:hand-soap-duotone']].filter(Boolean)]] },
+  client: { label: 'Klijent', home: 'portal', who: { first: 'Jelena', last: 'Marković', email: 'jelena.markovic@example.com' }, nav: [['Moj prostor', [['portal', 'Moj plan', 'ph:list-checks-duotone'], ['portal-ishrana', 'Ishrana', 'ph:fork-knife-duotone'], ['portal-namirnice', 'Namirnice', 'ph:orange-duotone'], GOODS && ['portal-dom', 'Moj dom', 'ph:house-line-duotone'], ['portal-pregledi', 'Moji pregledi', 'solar:heart-pulse-bold-duotone']].filter(Boolean)]] },
 };
 export const roleOf = (r) => (r.startsWith('admini') ? 'super' : r.startsWith('portal') ? 'client' : 'admin');
 const isActive = (item, r) => item === r || (item === 'portal' && r.startsWith('portal-program-')) || (item === 'klijenti' && /^(klijent|pregled|uvoz)-/.test(r)) || (item === 'programi' && r.startsWith('program-')) || (item === 'portal-pregledi' && r.startsWith('portal-pregled-'));

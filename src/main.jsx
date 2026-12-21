@@ -17,6 +17,7 @@ import { FoodsView, Import, MealsView, useLists } from './nutrition';
 import { Goods, Home } from './goods';
 import { ItemsView, Products, useCurrentPlan } from './plan';
 import { Empty, Head, Icon, fmt } from './ui';
+import { GOODS } from './features';
 dayjs.locale('sr');
 
 function Portal({ route }) {
@@ -24,7 +25,7 @@ function Portal({ route }) {
   if (!client) return <Card><Empty title="Primer klijent je obrisan" text="Vratite primer podatke iz menija da biste videli klijentski prostor." /></Card>;
   const k = route.startsWith('portal-pregled-') && list.find((x) => x.id === route.slice(15));
   if (k) return <CheckupView client={client} checkup={k} portal />;
-  if (route === 'portal-dom') return <Home client={client} />;
+  if (GOODS && route === 'portal-dom') return <Home client={client} />;
   if (route === 'portal-namirnice') return <><Head title="Moje namirnice" crumbs={[['Moj prostor'], [foods[0] ? `Lista od ${fmt(foods[0].date)}` : 'Namirnice']]} />{foods[0] ? <FoodsView client={client} list={foods[0]} prev={foods[1]} portal /> : <Card><Empty icon="ph:orange-duotone" title="Lista još nije spremna" text="Pojaviće se ovde kada je nutricionista pošalje." /></Card>}</>;
   if (route === 'portal-ishrana') return <><Head title="Ishrana" crumbs={[['Moj prostor'], ['Nedeljni jelovnik']]} />{plan ? <MealsView client={client} plan={plan} list={foods[0]} /> : <Card><Empty icon="ph:fork-knife-duotone" title="Jelovnik još nije spreman" text="Pojaviće se ovde kada ga nutricionista pošalje." /></Card>}</>;
   if (route === 'portal-pregledi') return <><Head title="Moji pregledi" crumbs={[['Moj prostor'], ['Pregledi']]} />{list.length ? <Stack sx={{ gap: 3 }}><Summary client={client} list={list} /><Progress list={list} /><Card><Typography variant="h6" sx={{ p: 3 }}>Svi pregledi</Typography><CheckupTable client={client} list={list} base="portal-pregled-" readOnly /></Card></Stack> : <Card><Empty title="Još nema pregleda" /></Card>}</>;
@@ -44,7 +45,7 @@ function Page({ route }) {
   if (role === 'client') return <Portal route={route} />;
   if (route === 'klijenti') return <Clients />;
   if (route === 'programi') return <Programs />;
-  if (route === 'proizvodi') return <Goods />;
+  if (GOODS && route === 'proizvodi') return <Goods />;
   if (route === 'preparati') return <Products />;
   const [kind, id, a, b] = route.split('-'); const client = db.clients.find((c) => c.id === id); const ck = (x) => db.checkups.find((k) => k.id === x && k.clientId === id);
   if (kind === 'program' && id) return <Builder key={id} id={id} />;

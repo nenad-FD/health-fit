@@ -7,6 +7,7 @@ import { Confirm, Empty, Grid, Head, Icon, Label, RowMenu, menuIcons, plural } f
 import { fold } from './foods';
 import { Pack } from './goods';
 import { GCATS, goodAllergy } from './goods-data';
+import { GOODS } from './features';
 
 export const KINDS = { 'Preparat': ['ph:pill-duotone', 'secondary'], 'Čaj': ['ph:tea-bag-duotone', 'success'], 'Suplement': ['ph:flask-duotone', 'info'], 'Ulje ili krema': ['ph:drop-duotone', 'warning'], 'Ostalo': ['ph:package-duotone', 'error'] };
 export const WHEN = ['Ujutru natašte', 'Ujutru', 'Pre podne', 'Pre jela', 'Uz jelo', 'Posle jela', 'Po podne', 'Uveče', 'Pred spavanje', 'Po potrebi'];
@@ -21,13 +22,13 @@ export function useCurrentPlan(client) {
     const last = db.checkups.filter((k) => k.clientId === client?.id).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))[0];
     const ids = client?.programIds ?? []; const items = (last?.items ?? []).filter((x) => x.kind !== 'program' || ids.includes(x.programId));
     ids.forEach((id) => { if (!items.some((x) => x.programId === id)) items.push({ id, kind: 'program', programId: id, note: '' }); });
-    return { last, items: items.filter((x) => (x.kind === 'program' ? db.programs.some((p) => p.id === x.programId) : x.kind !== 'good' || db.goods.some((g) => g.id === x.goodId))) };
+    return { last, items: items.filter((x) => (x.kind === 'program' ? db.programs.some((p) => p.id === x.programId) : x.kind !== 'good' || (GOODS && db.goods.some((g) => g.id === x.goodId)))) };
   }, [db, client]);
 }
 
 export function ItemsView({ items, portal }) {
   const { db } = useStore();
-  const list = items.map((x) => ({ ...x, p: x.kind === 'program' ? db.programs.find((p) => p.id === x.programId) : null, g: x.kind === 'good' ? db.goods.find((g) => g.id === x.goodId) : null })).filter((x) => x.kind !== 'good' || x.g).filter((x) => x.kind !== 'program' || (x.p && (!portal || x.p.status === 'published')));
+  const list = items.map((x) => ({ ...x, p: x.kind === 'program' ? db.programs.find((p) => p.id === x.programId) : null, g: GOODS && x.kind === 'good' ? db.goods.find((g) => g.id === x.goodId) : null })).filter((x) => x.kind !== 'good' || x.g).filter((x) => x.kind !== 'program' || (x.p && (!portal || x.p.status === 'published')));
   if (!list.length) return <Typography variant="body2" sx={{ color: 'text.secondary' }}>Nema dodeljenih stavki.</Typography>;
   return <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>{list.map((x, i) => <Stack key={x.id} component="li" direction="row" sx={{ py: 2, gap: 2, borderTop: i ? '1px dashed' : 0, borderColor: 'divider', '&:first-of-type': { pt: 0 }, '&:last-of-type': { pb: 0 } }}>
     {x.g ? <Box sx={{ width: 48, flexShrink: 0 }}><Pack g={x.g} h={48} r={1.5} /></Box> : <ItemIcon t={x.p ? PROGRAM : KINDS[x.type] ?? KINDS.Ostalo} />}
@@ -44,7 +45,7 @@ const filter = createFilterOptions({ stringify: (o) => fold(o.name), ignoreAccen
 export function ItemsEditor({ items, onChange, client, previous }) {
   const { db } = useStore(); const [q, setQ] = useState('');
   const has = (o) => items.some((x) => (o.g === 'Programi' ? x.programId === o.id : o.g === 'Prirodni proizvodi' ? x.goodId === o.id : x.kind === 'product' && fold(x.name) === fold(o.name)));
-  const opts = [...db.programs.map((p) => ({ g: 'Programi', id: p.id, name: p.name })), ...db.products.map((p) => ({ ...p, g: 'Preparati i ostalo' })), ...db.goods.map((g) => ({ id: g.id, name: g.name, cat: g.cat, g: 'Prirodni proizvodi' }))].filter((o) => !has(o));
+  const opts = [...db.programs.map((p) => ({ g: 'Programi', id: p.id, name: p.name })), ...db.products.map((p) => ({ ...p, g: 'Preparati i ostalo' })), ...(GOODS ? db.goods : []).map((g) => ({ id: g.id, name: g.name, cat: g.cat, g: 'Prirodni proizvodi' }))].filter((o) => !has(o));
   const add = (o) => { if (!o) return; setQ(''); const name = (typeof o === 'string' ? o : o.name).trim(); if (!name) return;
     const known = typeof o === 'string' ? opts.find((x) => fold(x.name) === fold(name)) : o.g === 'Novo' ? null : o;
     if (!known && has({ name })) return;
@@ -53,7 +54,7 @@ export function ItemsEditor({ items, onChange, client, previous }) {
   const F = (x, k, label, p) => <TextField size="small" id={`${x.id}-${k}`} label={label} value={x[k] ?? ''} onChange={(e) => set(x.id, { [k]: e.target.value })} fullWidth {...p} />;
   return (<Stack sx={{ gap: 2 }}>
     {client.conditions && items.some((x) => x.kind === 'product') && <Alert severity="warning" sx={{ borderRadius: 1.5 }}>Proverite da li preparati idu uz stanje i terapiju klijenta: {client.conditions.toLowerCase()}.{client.allergies.length > 0 && ` Alergije: ${client.allergies.join(', ').toLowerCase()}.`}</Alert>}
-    {items.map((x) => { const p = x.kind === 'program' && db.programs.find((y) => y.id === x.programId); const g = x.kind === 'good' && db.goods.find((y) => y.id === x.goodId); if (x.kind !== 'product' && !p && !g) return null; const al = g && goodAllergy(g, client); const name = (p || g || x).name; return (
+    {items.map((x) => { const p = x.kind === 'program' && db.programs.find((y) => y.id === x.programId); const g = GOODS && x.kind === 'good' && db.goods.find((y) => y.id === x.goodId); if (x.kind !== 'product' && !p && !g) return null; const al = g && goodAllergy(g, client); const name = (p || g || x).name; return (
       <Box key={x.id} sx={{ border: 1, borderColor: 'divider', borderRadius: 1.5, p: 2 }}>
         <Stack direction="row" sx={{ gap: 1.5, alignItems: 'center', mb: 2 }}>{g ? <Box sx={{ width: 48, flexShrink: 0 }}><Pack g={g} h={48} r={1.5} /></Box> : <ItemIcon t={p ? PROGRAM : KINDS[x.type]} />}<Box sx={{ flexGrow: 1, minWidth: 0 }}><Typography variant="subtitle1" component="h3" sx={{ lineHeight: 1.3 }}>{name}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }}>{p ? ['Program', days(p), p.status === 'draft' && 'nacrt, klijent ga ne vidi dok ga ne objavite'].filter(Boolean).join(', ') : g ? `${g.cat}${g.replaces ? `, umesto: ${g.replaces.toLowerCase()}` : ''}` : x.type}</Typography></Box><IconButton aria-label={`Ukloni ${name}`} onClick={() => onChange(items.filter((y) => y.id !== x.id))}><Icon i="solar:trash-bin-trash-bold" /></IconButton></Stack>
         {al && <Alert severity="error" sx={{ mb: 2, borderRadius: 1.5 }}>Sastav se poklapa sa alergijom klijenta: {al.toLowerCase()}.</Alert>}

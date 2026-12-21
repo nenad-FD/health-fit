@@ -8,6 +8,7 @@ import { DateField } from './people';
 import { useHistory } from './client';
 import { ItemsEditor, ItemsView, useCurrentPlan } from './plan';
 import { fold } from './foods';
+import { GOODS } from './features';
 
 const NUMS = [...METRICS, ...GIRTHS, { k: 'sys' }, { k: 'dia' }, { k: 'pulse' }, { k: 'sleep' }, { k: 'waterIntake' }, { k: 'meals' }].map((m) => m.k);
 const LAB_UNITS = { 'Glukoza': 'mmol/l', 'HbA1c': '%', 'Insulin': 'mIU/l', 'Holesterol': 'mmol/l', 'LDL': 'mmol/l', 'HDL': 'mmol/l', 'Trigliceridi': 'mmol/l', 'Feritin': 'µg/l', 'Vitamin D': 'nmol/l', 'TSH': 'mIU/l' };
@@ -57,7 +58,7 @@ export function CheckupForm({ client, checkup }) {
         <Section title="Laboratorijski nalazi" sub="Opciono" action={<Button size="small" variant="soft" startIcon={<Icon i="solar:add-circle-bold" size={18} />} onClick={() => set('labs', [...v.labs, { name: '', value: '', unit: '' }])}>Dodaj nalaz</Button>}>
           {v.labs.length ? <Stack sx={{ gap: 2 }}>{v.labs.map((l, i) => <Stack key={i} direction="row" sx={{ gap: 1, alignItems: 'center' }}><Autocomplete freeSolo fullWidth options={Object.keys(LAB_UNITS)} inputValue={l.name} onInputChange={(_, x) => lab(i, { name: x, ...(LAB_UNITS[x] && { unit: LAB_UNITS[x] }) })} renderInput={(p) => <TextField {...p} label="Analiza" />} /><TextField label="Vrednost" value={l.value} onChange={(e) => lab(i, { value: e.target.value })} sx={{ minWidth: 90, flex: 1 }} /><TextField label="Jedinica" value={l.unit} onChange={(e) => lab(i, { unit: e.target.value })} sx={{ minWidth: 90, flex: 1 }} /><IconButton aria-label="Ukloni nalaz" onClick={() => set('labs', v.labs.filter((_, j) => j !== i))}><Icon i="solar:trash-bin-trash-bold" /></IconButton></Stack>)}</Stack> : <Typography variant="body2" sx={{ color: 'text.secondary' }}>Nema unetih nalaza.</Typography>}
         </Section>
-        <Section title="Šta klijent dobija" sub="Programi, preparati, prirodni proizvodi i sve ostalo sa ove kontrole. Klijent ovo vidi kao svoj plan."><ItemsEditor items={v.items} onChange={(x) => set('items', x)} client={client} previous={checkup ? prev?.items : current.items} /></Section>
+        <Section title="Šta klijent dobija" sub={`Programi, preparati${GOODS ? ', prirodni proizvodi' : ''} i sve ostalo sa ove kontrole. Klijent ovo vidi kao svoj plan.`}><ItemsEditor items={v.items} onChange={(x) => set('items', x)} client={client} previous={checkup ? prev?.items : current.items} /></Section>
         <Section title="Zapažanja i preporuke"><Stack sx={{ gap: 2.5 }}><TextField id="k-observations" label="Interna zapažanja" helperText="Vidi samo admin" multiline minRows={3} value={v.observations} onChange={(e) => set('observations', e.target.value)} /><TextField id="k-plan" label="Preporuke za klijenta" helperText="Klijent ovo vidi u svom prostoru" multiline minRows={3} value={v.plan} onChange={(e) => set('plan', e.target.value)} />
           <Grid min={240}><DateField label="Sledeća kontrola" value={v.next} onChange={(d) => set('next', d)} error={!!err.next} helperText={err.next} /></Grid></Stack></Section>
       </Stack>
