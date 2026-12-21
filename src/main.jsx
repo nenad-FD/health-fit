@@ -16,6 +16,7 @@ import { Builder, ProgramDoc } from './builder';
 import { FoodsView, Import, useLists } from './nutrition';
 import { MealBuilder, MealPlanView, MealPlans } from './meals';
 import { current } from './meals-data';
+import { RecipePage, Recipes } from './recipes';
 import { Goods, Home } from './goods';
 import { ItemsView, Products, useCurrentPlan } from './plan';
 import { Empty, Head, Icon, fmt } from './ui';
@@ -48,11 +49,13 @@ function Page({ route }) {
   if (route === 'klijenti') return <Clients />;
   if (route === 'programi') return <Programs />;
   if (route === 'ishrana') return <MealPlans />;
+  if (route === 'recepti') return <Recipes />;
   if (GOODS && route === 'proizvodi') return <Goods />;
   if (route === 'preparati') return <Products />;
   const [kind, id, a, b] = route.split('-'); const client = db.clients.find((c) => c.id === id); const ck = (x) => db.checkups.find((k) => k.id === x && k.clientId === id);
   if (kind === 'program' && id) return <Builder key={id} id={id} />;
   if (kind === 'ishrana' && id) return <MealBuilder key={id} id={id} />;
+  if (kind === 'recept' && id) return <RecipePage key={id} id={id} />;
   if (client && kind === 'klijent') return <ClientDetail key={id} client={client} tab={['namirnice', 'ishrana', 'plan', 'podaci'].includes(a) ? a : 'pregledi'} />;
   if (client && kind === 'uvoz') { const l = a === 'izmena' && db.foodLists.find((x) => x.id === b && x.clientId === id); return <Import key={route} client={client} list={l || undefined} checkup={ck(a)} />; }
   if (client && kind === 'pregled') { if (a === 'novi') return <CheckupForm key={route} client={client} />; if (a === 'izmena' && ck(b)) return <CheckupForm key={route} client={client} checkup={ck(b)} />; if (ck(a)) return <CheckupView client={client} checkup={ck(a)} />; }

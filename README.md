@@ -21,7 +21,8 @@ Kad dođe bekend, menja se samo taj deo.
 | `src/plan.jsx` | Plan sa kontrole, preparati |
 | `src/programs.jsx`, `src/builder.jsx`, `src/doc.jsx` | Programi i editor |
 | `src/nutrition.jsx`, `src/foods.js`, `src/files.js`, `src/pdf.js` | Namirnice sa uređaja, uvoz izveštaja |
-| `src/meals.jsx`, `src/meals-data.js` | Planovi ishrane: biblioteka, builder, recepti, dodela klijentu |
+| `src/meals.jsx`, `src/meals-data.js` | Planovi ishrane: biblioteka, builder, dodela klijentu |
+| `src/recipes.jsx` | Recepti: biblioteka sa kategorijama i stranica recepta |
 | `src/goods.jsx`, `src/goods-data.js` | Prirodni proizvodi i „Moj dom“ (trenutno isključeno) |
 | `src/features.js` | Prekidači za uključivanje i isključivanje modula |
 | `scripts/icons.mjs` | Izdvaja korišćene ikonice pre pokretanja |
@@ -34,7 +35,8 @@ danas šalje u PDF-u, uz pravila „Svaki dan“ i recepte.
 
 - Plan se pravi jednom u biblioteci (meni „Planovi ishrane“) i dodeljuje klijentima.
   Klijent dobija svoju kopiju, koja se može prilagoditi samo njemu, bez promene šablona.
-- Recepti su zajednički za sve planove. Obrok koji pomene naziv recepta sam dobija link
+- Recepti su zajednički za sve planove i imaju svoju stavku u meniju, sa kategorijama,
+  pretragom, slikom i spiskom planova u kojima se koriste. Obrok koji pomene naziv recepta sam dobija link
   (prepoznaje i padeže, npr. „krema protiv anemije“), a link se može i ručno izabrati.
 - Plan klijenta se proverava naspram njegove liste namirnica: negativne namirnice i alergije
   se prikazuju adminu kao upozorenje. Klijent upozorenja ne vidi.

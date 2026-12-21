@@ -11,6 +11,7 @@ const migrate = (d) => { const s = seed(); const n = { ...s, ...d };
   if (!d.goods) { const demo = s.checkups.find((k) => k.id === 'k5').items.filter((x) => x.kind === 'good'); n.checkups = n.checkups.map((k) => (k.id === 'k5' && !k.items.some((x) => x.kind === 'good') ? { ...k, items: [...k.items, ...demo] } : k)); }
   // Stari jelovnik (namirnice po obroku) zamenjen je planovima ishrane sa slobodnim tekstom i receptima
   if (!d.mealPlans) n.plans = s.plans;
+  n.recipes = n.recipes.map((r) => (r.cat ? r : { ...(s.recipes.find((x) => x.id === r.id) ?? { cat: 'Glavno jelo', time: '', serves: '', img: '' }), ...r, cat: s.recipes.find((x) => x.id === r.id)?.cat ?? 'Glavno jelo' }));
   return n; };
 const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.clients && d?.programs && d?.checkups && d?.admins) return migrate(d); } catch {} return seed(); };
 const Ctx = createContext(null);

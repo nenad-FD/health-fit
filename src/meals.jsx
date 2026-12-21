@@ -9,7 +9,7 @@ import { DateField } from './people';
 import { DAYS, MEALS } from './foods';
 import { useLists } from './nutrition';
 import { match } from './layout';
-import { SLOTS, blankWeek, cell, current, filled, newPlan, planRecipes, planWarnings, recipeOf, weekNow } from './meals-data';
+import { RECIPE_CATS, SLOTS, blankWeek, catOf, cell, current, filled, newPlan, newRecipe, planRecipes, planWarnings, recipeOf, weekNow } from './meals-data';
 
 const todayIdx = () => (dayjs().day() + 6) % 7;
 const iso = () => dayjs().format('YYYY-MM-DD');
@@ -18,7 +18,10 @@ const slotIcon = (s) => (MEALS.find(([n]) => n === s) ?? MEALS[0])[1];
 const weeksN = (n) => plural(n, 'nedelja', 'nedelje', 'nedelja');
 const CHEF = 'ph:chef-hat-duotone';
 const searchSlot = (label) => ({ htmlInput: { 'aria-label': label }, input: { startAdornment: <InputAdornment position="start"><Icon i="ri:search-line" /></InputAdornment> } });
-const Tile = ({ i, s = 48, tone = 'primary' }) => <Box sx={(t) => ({ width: s, height: s, borderRadius: 1.5, display: 'grid', placeItems: 'center', flexShrink: 0, color: tone + '.main', bgcolor: alpha(t.palette[tone].main, 0.1) })}><Icon i={i} size={s * 0.58} /></Box>;
+export const Tile = ({ i, s = 48, tone = 'primary' }) => <Box sx={(t) => ({ width: s, height: s, borderRadius: 1.5, display: 'grid', placeItems: 'center', flexShrink: 0, color: tone + '.main', bgcolor: alpha(t.palette[tone].main, 0.1) })}><Icon i={i} size={s * 0.58} /></Box>;
+
+export const RecipeTile = ({ r, s = 48 }) => { const [i, tone] = catOf(r); return r?.img ? <Box component="img" src={r.img} alt="" sx={{ width: s, height: s, borderRadius: 1.5, objectFit: 'cover', flexShrink: 0, display: 'block' }} /> : <Tile i={i} tone={tone} s={s} />; };
+export const RecipeMeta = ({ r, sx }) => <Stack direction="row" sx={{ gap: 2, flexWrap: 'wrap', alignItems: 'center', color: 'text.secondary', typography: 'body2', ...sx }}>{r.cat && <Label color={catOf(r)[1]}>{r.cat}</Label>}{r.time ? <Stack direction="row" sx={{ gap: 0.5, alignItems: 'center' }}><Icon i="ph:timer-duotone" size={18} />{r.time} min</Stack> : null}{r.serves ? <Stack direction="row" sx={{ gap: 0.5, alignItems: 'center' }}><Icon i="ph:users-duotone" size={18} />{plural(+r.serves, 'porcija', 'porcije', 'porcija')}</Stack> : null}</Stack>;
 
 export const DayPick = ({ day, setDay, mark }) => <Stack direction="row" role="group" aria-label="Dan u nedelji" sx={{ gap: 1, mb: 3, overflowX: 'auto', p: '2px' }}>{DAYS.map((d, i) => { const on = i === day; return <ButtonBase key={d} aria-pressed={on} aria-label={d} onClick={() => setDay(i)} sx={{ flex: '1 0 60px', py: 1.25, borderRadius: 1.5, flexDirection: 'column', bgcolor: on ? 'text.primary' : 'background.neutral', color: on ? 'background.paper' : 'text.primary' }}><Typography variant="subtitle2"><Box component="span" sx={{ display: { xs: 'inline', md: 'none' } }}>{d.slice(0, 3)}</Box><Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>{d}</Box></Typography><Box sx={{ fontSize: 13, opacity: 0.8, minHeight: 20 }}>{mark && i === todayIdx() ? 'danas' : ''}</Box></ButtonBase>; })}</Stack>;
 
@@ -36,8 +39,8 @@ function WeekGrid({ slots, render, now }) {
 
 export function RecipeView({ r, onClose }) {
   return <Dialog open={!!r} onClose={onClose} fullWidth maxWidth="sm">{r && <>
-    <DialogTitle component="div" sx={{ display: 'flex', gap: 2, alignItems: 'center', pr: 1.5 }}><Tile i={CHEF} s={44} /><Typography variant="h5" component="h2" sx={{ flexGrow: 1 }}>{r.name}</Typography><IconButton aria-label="Zatvori" onClick={onClose}><Icon i="solar:close-circle-bold" /></IconButton></DialogTitle>
-    <DialogContent>{r.note && <Alert severity="info" icon={<Icon i="ph:info-duotone" size={22} />} sx={{ mb: 3, borderRadius: 1.5 }}>{r.note}</Alert>}
+    <DialogTitle component="div" sx={{ display: 'flex', gap: 2, alignItems: 'center', pr: 1.5 }}>{!r.img && <RecipeTile r={r} s={44} />}<Box sx={{ flexGrow: 1, minWidth: 0 }}><Typography variant="h5" component="h2">{r.name || 'Recept bez naziva'}</Typography><RecipeMeta r={r} sx={{ mt: 0.5 }} /></Box><IconButton aria-label="Zatvori" onClick={onClose} sx={{ alignSelf: 'flex-start' }}><Icon i="solar:close-circle-bold" /></IconButton></DialogTitle>
+    <DialogContent>{r.img && <Box component="img" src={r.img} alt="" sx={{ width: 1, height: 240, objectFit: 'cover', borderRadius: 2, mb: 3, display: 'block' }} />}{r.note && <Alert severity="info" icon={<Icon i="ph:info-duotone" size={22} />} sx={{ mb: 3, borderRadius: 1.5 }}>{r.note}</Alert>}
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>Sastojci</Typography>
       <Box component="ul" sx={{ m: 0, mt: 1, mb: 3, p: 0, listStyle: 'none', display: 'grid', gap: 1 }}>{r.ingredients.map((x, i) => <Stack key={i} component="li" direction="row" sx={{ gap: 1.25, alignItems: 'flex-start' }}><Icon i="solar:check-circle-bold" size={18} sx={{ color: 'primary.main', mt: '2px' }} /><Typography variant="body2">{x}</Typography></Stack>)}</Box>
       <Typography variant="overline" sx={{ color: 'text.secondary' }}>Priprema</Typography>
@@ -71,7 +74,7 @@ export function MealPlanView({ plan, portal }) {
       <Stack sx={{ gap: 3 }}>
         {plan.daily.length > 0 && <Card sx={{ p: 3 }}><Stack direction="row" sx={{ gap: 1.5, alignItems: 'center', mb: 2 }}><Icon i="ph:sun-horizon-duotone" size={28} sx={{ color: 'warning.main' }} /><Typography variant="h6" component="h3">Svaki dan</Typography></Stack>
           <Stack component="ul" sx={{ m: 0, p: 0, listStyle: 'none', gap: 1.75 }}>{plan.daily.map((c) => { const r = recipeOf(c, db.recipes); return <Stack key={c.id} component="li" direction="row" sx={{ gap: 1.25 }}><Icon i="solar:check-circle-bold" size={20} sx={{ color: 'primary.main', mt: '1px' }} /><Box><Typography variant="body2">{c.t}</Typography>{r && <ButtonBase onClick={() => setOpen(r)} sx={{ mt: 0.5, typography: 'caption', fontWeight: 600, color: 'primary.main', gap: 0.5 }}><Icon i={CHEF} size={15} />Recept: {r.name}</ButtonBase>}</Box></Stack>; })}</Stack></Card>}
-        {recipes.length > 0 && <Card sx={{ p: 1.5 }}><Typography variant="h6" component="h3" sx={{ p: 1.5, pb: 1 }}>Recepti</Typography>{recipes.map((r) => <ButtonBase key={r.id} onClick={() => setOpen(r)} sx={{ width: 1, p: 1.5, gap: 1.5, borderRadius: 1.5, justifyContent: 'flex-start', textAlign: 'left', '&:hover': { bgcolor: 'action.hover' } }}><Tile i={CHEF} s={40} /><Box sx={{ flexGrow: 1, minWidth: 0 }}><Typography variant="subtitle2">{r.name}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }}>{plural(r.ingredients.length, 'sastojak', 'sastojka', 'sastojaka')}</Typography></Box><Icon i="solar:alt-arrow-right-linear" sx={{ color: 'text.disabled' }} /></ButtonBase>)}</Card>}
+        {recipes.length > 0 && <Card sx={{ p: 1.5 }}><Typography variant="h6" component="h3" sx={{ p: 1.5, pb: 1 }}>Recepti</Typography>{recipes.map((r) => <ButtonBase key={r.id} onClick={() => setOpen(r)} sx={{ width: 1, p: 1.5, gap: 1.5, borderRadius: 1.5, justifyContent: 'flex-start', textAlign: 'left', '&:hover': { bgcolor: 'action.hover' } }}><RecipeTile r={r} s={40} /><Box sx={{ flexGrow: 1, minWidth: 0 }}><Typography variant="subtitle2">{r.name}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }}>{[r.cat, r.time && `${r.time} min`].filter(Boolean).join(', ') || plural(r.ingredients.length, 'sastojak', 'sastojka', 'sastojaka')}</Typography></Box><Icon i="solar:alt-arrow-right-linear" sx={{ color: 'text.disabled' }} /></ButtonBase>)}</Card>}
       </Stack>
     </Box>
     <RecipeView r={open} onClose={() => setOpen(null)} />
@@ -84,13 +87,13 @@ function Warnings({ warn, list, action }) {
 }
 
 function RecipeEdit({ recipe, onClose, onSaved }) {
-  const { save, remove } = useStore(); const [v, setV] = useState(() => ({ name: '', note: '', steps: '', ...recipe, ingredients: (recipe?.ingredients ?? []).join('\n') })); const [err, setErr] = useState(false);
+  const { save } = useStore(); const [v, setV] = useState(() => ({ ...newRecipe(), ...recipe, ingredients: (recipe?.ingredients ?? []).join('\n') })); const [err, setErr] = useState(false);
   const submit = (e) => { e.preventDefault(); if (!v.name.trim()) return setErr(true); const id = recipe?.id ?? uid('rc'); save('recipes', { ...v, id, name: v.name.trim(), ingredients: v.ingredients.split('\n').map((x) => x.trim()).filter(Boolean) }, recipe?.id ? 'Recept je sačuvan' : 'Recept je dodat'); onSaved?.(id); onClose(); };
   const F = (k, label, p) => <TextField id={`rc-${k}`} label={label} value={v[k]} onChange={(e) => { setErr(false); setV({ ...v, [k]: e.target.value }); }} fullWidth {...p} />;
   return <Dialog open onClose={onClose} fullWidth maxWidth="sm"><form onSubmit={submit} noValidate><DialogTitle>{recipe?.id ? 'Izmena recepta' : 'Novi recept'}</DialogTitle>
-    <DialogContent><Stack sx={{ gap: 2.5, pt: 1 }}>{F('name', 'Naziv', { autoFocus: true, error: err, helperText: err ? 'Unesite naziv' : 'Obroci koji pominju ovaj naziv sami dobijaju link na recept' })}{F('ingredients', 'Sastojci', { multiline: true, minRows: 4, helperText: 'Jedan sastojak u redu' })}{F('steps', 'Priprema', { multiline: true, minRows: 4, helperText: 'Svaki red je jedan korak' })}{F('note', 'Napomena', { placeholder: 'Na primer: uzimati 3 puta dnevno po 1 supenu kašiku' })}</Stack>
+    <DialogContent><Stack sx={{ gap: 2.5, pt: 1 }}>{F('name', 'Naziv', { autoFocus: true, error: err, helperText: err ? 'Unesite naziv' : 'Obroci koji pominju ovaj naziv sami dobijaju link na recept' })}<Stack direction="row" sx={{ gap: 2 }}>{F('cat', 'Kategorija', { select: true, children: Object.keys(RECIPE_CATS).map((c) => <MenuItem key={c} value={c}>{c}</MenuItem>) })}{F('time', 'Vreme', { sx: { width: 150, flexShrink: 0 }, slotProps: { htmlInput: { inputMode: 'numeric' }, input: { endAdornment: <InputAdornment position="end">min</InputAdornment> } } })}</Stack>{F('ingredients', 'Sastojci', { multiline: true, minRows: 4, helperText: 'Jedan sastojak u redu' })}{F('steps', 'Priprema', { multiline: true, minRows: 4, helperText: 'Svaki red je jedan korak' })}{F('note', 'Napomena', { placeholder: 'Na primer: uzimati 3 puta dnevno po 1 supenu kašiku' })}</Stack>
       {recipe?.id && <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 2 }}>Recept je u zajedničkoj biblioteci: izmena važi u svim planovima.</Typography>}</DialogContent>
-    <DialogActions>{recipe?.id && <Button color="error" onClick={() => { remove('recipes', recipe.id, 'Recept je obrisan'); onClose(); }} sx={{ mr: 'auto' }}>Obriši iz biblioteke</Button>}<Button variant="outlined" onClick={onClose}>Otkaži</Button><Button variant="contained" type="submit">Sačuvaj</Button></DialogActions></form></Dialog>;
+    <DialogActions>{recipe?.id && <Button onClick={() => go('recept-' + recipe.id)} sx={{ mr: 'auto' }}>Otvori ceo recept</Button>}<Button variant="outlined" onClick={onClose}>Otkaži</Button><Button variant="contained" type="submit">Sačuvaj</Button></DialogActions></form></Dialog>;
 }
 
 function RecipePick({ c, r, onChange, onNew }) {
@@ -189,7 +192,7 @@ export function MealBuilder({ id }) {
         <Button startIcon={<Icon i="solar:add-circle-bold" />} onClick={() => change((o) => ({ daily: [...o.daily, { id: uid('d'), t: '', r: '' }] }))} sx={{ mt: 1.5, ml: -1 }}>Dodaj pravilo</Button></Card>
 
       <Card sx={{ p: 3 }}><Stack direction="row" sx={{ gap: 1.5, alignItems: 'center', mb: 0.5 }}><Icon i={CHEF} size={26} sx={{ color: 'primary.main' }} /><Typography variant="h6" component="h2" sx={{ flexGrow: 1 }}>Recepti</Typography><Button size="small" variant="soft" startIcon={<Icon i="solar:add-circle-bold" size={18} />} onClick={() => newRecipe()}>Novi</Button></Stack><Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>Recepti iz jelovnika se dodaju sami. Ovde dodajte i one koje klijent koristi uz plan.</Typography>
-        {recipes.map((r) => <Stack key={r.id} direction="row" sx={{ py: 1, gap: 1.5, alignItems: 'center', borderTop: '1px dashed', borderColor: 'divider' }}><Tile i={CHEF} s={36} /><ButtonBase onClick={() => setEdit({ recipe: r })} sx={{ flexGrow: 1, justifyContent: 'flex-start', textAlign: 'left', borderRadius: 1, minWidth: 0 }}><Box sx={{ minWidth: 0 }}><Typography variant="subtitle2">{r.name}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }}>{used(r.id) ? 'Iz jelovnika' : 'Dodat ručno'}, {plural(r.ingredients.length, 'sastojak', 'sastojka', 'sastojaka')}</Typography></Box></ButtonBase>{!used(r.id) && <IconButton size="small" aria-label={`Ukloni ${r.name} iz plana`} onClick={() => change((o) => ({ recipes: o.recipes.filter((x) => x !== r.id) }))}><Icon i="solar:close-circle-bold" size={18} /></IconButton>}</Stack>)}
+        {recipes.map((r) => <Stack key={r.id} direction="row" sx={{ py: 1, gap: 1.5, alignItems: 'center', borderTop: '1px dashed', borderColor: 'divider' }}><RecipeTile r={r} s={36} /><ButtonBase onClick={() => setEdit({ recipe: r })} sx={{ flexGrow: 1, justifyContent: 'flex-start', textAlign: 'left', borderRadius: 1, minWidth: 0 }}><Box sx={{ minWidth: 0 }}><Typography variant="subtitle2">{r.name}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }}>{used(r.id) ? 'Iz jelovnika' : 'Dodat ručno'}, {plural(r.ingredients.length, 'sastojak', 'sastojka', 'sastojaka')}</Typography></Box></ButtonBase>{!used(r.id) && <IconButton size="small" aria-label={`Ukloni ${r.name} iz plana`} onClick={() => change((o) => ({ recipes: o.recipes.filter((x) => x !== r.id) }))}><Icon i="solar:close-circle-bold" size={18} /></IconButton>}</Stack>)}
         {extra.length > 0 && <Autocomplete id="mp-add-recipe" size="small" options={extra} value={null} getOptionLabel={(o) => o.name} onChange={(_, x) => x && change((o) => ({ recipes: [...o.recipes, x.id] }))} renderInput={(x) => <TextField {...x} placeholder="Dodaj iz biblioteke" />} sx={{ mt: 1.5 }} blurOnSelect />}</Card>
     </Box>
 
@@ -202,7 +205,7 @@ export function MealBuilder({ id }) {
 
 // Biblioteka: šabloni planova i recepti koji se ponovo koriste
 export function MealPlans() {
-  const { db, save, remove } = useStore(); const [q, setQ] = useState(''); const [del, setDel] = useState(null); const [assign, setAssign] = useState(null); const [edit, setEdit] = useState(null);
+  const { db, save, remove } = useStore(); const [q, setQ] = useState(''); const [del, setDel] = useState(null); const [assign, setAssign] = useState(null);
   const count = (id) => new Set(db.plans.filter((p) => p.source === id).map((p) => p.clientId)).size;
   const list = db.mealPlans.filter((p) => match(p.name + ' ' + p.desc, q));
   const btn = <Button variant="contained" startIcon={<Icon i="solar:add-circle-bold" />} onClick={() => go('ishrana-' + uid('mp'))}>Novi plan</Button>;
@@ -216,10 +219,6 @@ export function MealPlans() {
       <Stack direction="row" sx={{ pt: 2, gap: 2, borderTop: '1px dashed', borderColor: 'divider', justifyContent: 'space-between' }}><Info label="Trajanje">{weeksN(p.weeks.length)}</Info><Info label="Obroka">{filled(p)}</Info><Info label="Klijenti">{count(p.id) || '0'}</Info></Stack>
     </Card>)}</Grid> : <Card><Empty icon="ph:bowl-food-duotone" title={db.mealPlans.length ? 'Nema rezultata' : 'Još nema planova ishrane'} text={db.mealPlans.length ? 'Promenite pretragu.' : 'Napravite plan jednom, pa ga dodeljujte klijentima i prilagodite svakom.'} action={!db.mealPlans.length && btn} /></Card>}
 
-    <Card sx={{ mt: 3, p: 3 }}><Stack direction="row" sx={{ gap: 2, alignItems: 'center', mb: 2 }}><Box sx={{ flexGrow: 1 }}><Typography variant="h6" component="h2">Recepti ({db.recipes.length})</Typography><Typography variant="body2" sx={{ color: 'text.secondary' }}>Zajednički za sve planove. Obrok koji pomene naziv recepta sam dobija link.</Typography></Box><Button variant="outlined" startIcon={<Icon i="solar:add-circle-bold" />} onClick={() => setEdit({ recipe: null })}>Novi recept</Button></Stack>
-      <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>{db.recipes.map((r) => <Chip key={r.id} icon={<Icon i={CHEF} size={18} />} label={r.name} onClick={() => setEdit({ recipe: r })} />)}</Stack></Card>
-
-    {edit && <RecipeEdit recipe={edit.recipe} onClose={() => setEdit(null)} />}
     {assign && <AssignDialog plan={assign} onClose={() => setAssign(null)} />}
     <Confirm open={!!del} title="Brisanje plana" onClose={() => setDel(null)} onOk={() => remove('mealPlans', del.id, 'Plan je obrisan')}>Obrisaćete plan <b>{del?.name}</b> iz biblioteke.{del && count(del.id) > 0 && ` Klijenti koji ga već imaju zadržavaju svoju kopiju.`}</Confirm>
   </>);
