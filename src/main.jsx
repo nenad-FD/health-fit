@@ -13,7 +13,9 @@ import { CheckupTable, ClientDetail, Progress, Summary, useHistory } from './cli
 import { CheckupForm, CheckupView } from './checkup';
 import { Programs } from './programs';
 import { Builder, ProgramDoc } from './builder';
-import { FoodsView, Import, MealsView, useLists } from './nutrition';
+import { FoodsView, Import, useLists } from './nutrition';
+import { MealBuilder, MealPlanView, MealPlans } from './meals';
+import { current } from './meals-data';
 import { Goods, Home } from './goods';
 import { ItemsView, Products, useCurrentPlan } from './plan';
 import { Empty, Head, Icon, fmt } from './ui';
@@ -21,13 +23,13 @@ import { GOODS } from './features';
 dayjs.locale('sr');
 
 function Portal({ route }) {
-  const { db } = useStore(); const client = db.clients.find((c) => c.id === 'c1'); const list = useHistory('c1'); const cur = useCurrentPlan(client); const foods = useLists('c1', true); const plan = db.plans.find((x) => x.clientId === 'c1' && x.status === 'published');
+  const { db } = useStore(); const client = db.clients.find((c) => c.id === 'c1'); const list = useHistory('c1'); const cur = useCurrentPlan(client); const foods = useLists('c1', true); const plan = current(db.plans, 'c1', true)[0];
   if (!client) return <Card><Empty title="Primer klijent je obrisan" text="Vratite primer podatke iz menija da biste videli klijentski prostor." /></Card>;
   const k = route.startsWith('portal-pregled-') && list.find((x) => x.id === route.slice(15));
   if (k) return <CheckupView client={client} checkup={k} portal />;
   if (GOODS && route === 'portal-dom') return <Home client={client} />;
   if (route === 'portal-namirnice') return <><Head title="Moje namirnice" crumbs={[['Moj prostor'], [foods[0] ? `Lista od ${fmt(foods[0].date)}` : 'Namirnice']]} />{foods[0] ? <FoodsView client={client} list={foods[0]} prev={foods[1]} portal /> : <Card><Empty icon="ph:orange-duotone" title="Lista još nije spremna" text="Pojaviće se ovde kada je nutricionista pošalje." /></Card>}</>;
-  if (route === 'portal-ishrana') return <><Head title="Ishrana" crumbs={[['Moj prostor'], ['Nedeljni jelovnik']]} />{plan ? <MealsView client={client} plan={plan} list={foods[0]} /> : <Card><Empty icon="ph:fork-knife-duotone" title="Jelovnik još nije spreman" text="Pojaviće se ovde kada ga nutricionista pošalje." /></Card>}</>;
+  if (route === 'portal-ishrana') return <><Head title="Ishrana" crumbs={[['Moj prostor'], ['Plan ishrane']]} />{plan ? <MealPlanView plan={plan} portal /> : <Card><Empty icon="ph:bowl-food-duotone" title="Jelovnik još nije spreman" text="Pojaviće se ovde kada ga nutricionista pošalje." /></Card>}</>;
   if (route === 'portal-pregledi') return <><Head title="Moji pregledi" crumbs={[['Moj prostor'], ['Pregledi']]} />{list.length ? <Stack sx={{ gap: 3 }}><Summary client={client} list={list} /><Progress list={list} /><Card><Typography variant="h6" sx={{ p: 3 }}>Svi pregledi</Typography><CheckupTable client={client} list={list} base="portal-pregled-" readOnly /></Card></Stack> : <Card><Empty title="Još nema pregleda" /></Card>}</>;
   const p = route.startsWith('portal-program-') && db.programs.find((x) => x.id === route.slice(15) && x.status === 'published' && (client.programIds.includes(x.id) || list.some((k) => k.items.some((y) => y.programId === x.id)))); const last = cur.last;
   if (p) return <><Head back="portal" title="Program" crumbs={[['Moj plan', 'portal'], [p.name]]} /><Card><Box sx={{ p: { xs: 2.5, sm: 5 }, maxWidth: 860, mx: 'auto' }}><ProgramDoc p={p} /></Box></Card></>;
@@ -45,10 +47,12 @@ function Page({ route }) {
   if (role === 'client') return <Portal route={route} />;
   if (route === 'klijenti') return <Clients />;
   if (route === 'programi') return <Programs />;
+  if (route === 'ishrana') return <MealPlans />;
   if (GOODS && route === 'proizvodi') return <Goods />;
   if (route === 'preparati') return <Products />;
   const [kind, id, a, b] = route.split('-'); const client = db.clients.find((c) => c.id === id); const ck = (x) => db.checkups.find((k) => k.id === x && k.clientId === id);
   if (kind === 'program' && id) return <Builder key={id} id={id} />;
+  if (kind === 'ishrana' && id) return <MealBuilder key={id} id={id} />;
   if (client && kind === 'klijent') return <ClientDetail key={id} client={client} tab={['namirnice', 'ishrana', 'plan', 'podaci'].includes(a) ? a : 'pregledi'} />;
   if (client && kind === 'uvoz') { const l = a === 'izmena' && db.foodLists.find((x) => x.id === b && x.clientId === id); return <Import key={route} client={client} list={l || undefined} checkup={ck(a)} />; }
   if (client && kind === 'pregled') { if (a === 'novi') return <CheckupForm key={route} client={client} />; if (a === 'izmena' && ck(b)) return <CheckupForm key={route} client={client} checkup={ck(b)} />; if (ck(a)) return <CheckupView client={client} checkup={ck(a)} />; }

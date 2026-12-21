@@ -1,7 +1,8 @@
 import dayjs from 'dayjs';
 import { demoItems, goods } from './goods-data';
 import sample from './primer-izvestaja.txt?raw';
-import { parseReport, split, suggestWeek } from './foods';
+import { parseReport } from './foods';
+import { clientPlans, mealPlans, recipes } from './meals-data';
 const ago = (d) => dayjs().subtract(d, 'day').format('YYYY-MM-DD');
 const ahead = (d) => dayjs().add(d, 'day').format('YYYY-MM-DD');
 
@@ -112,6 +113,4 @@ const foodLists = [
   { id: 'l2', clientId: 'c1', checkupId: 'k5', date: ago(5), file: 'izvestaj-decembar.txt', status: 'published', items: report.items, conflicts: report.conflicts },
   { id: 'l1', clientId: 'c1', checkupId: 'k3', date: ago(76), file: 'izvestaj-oktobar.txt', status: 'published', items: report.items.map((x) => (BEFORE[x.n] ? { ...x, s: BEFORE[x.n] } : x)), conflicts: [] },
 ];
-const week = suggestWeek(split(foodLists[0], clients[0]).ok); week[2][1].foods = ['Banana', 'Semenke suncokreta'];
-const plans = [{ id: 'm1', clientId: 'c1', status: 'published', updatedAt: ago(30), week }];
-export const seed = () => ({ clients, checkups, programs, admins, foodLists, plans, products, goods });
+export const seed = () => ({ clients, checkups, programs, admins, foodLists, plans: clientPlans, mealPlans, recipes, products, goods });

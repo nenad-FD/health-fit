@@ -9,6 +9,8 @@ const migrate = (d) => { const s = seed(); const n = { ...s, ...d };
   n.checkups = n.checkups.map(({ programId, ...k }) => (k.items ? k : { ...k, items: s.checkups.find((x) => x.id === k.id && x.items.length)?.items ?? (programId ? [{ id: 'i' + k.id, kind: 'program', programId, note: '' }] : []) }));
   // Podaci sačuvani pre kataloga proizvoda: primer klijent dobija i primer zamena
   if (!d.goods) { const demo = s.checkups.find((k) => k.id === 'k5').items.filter((x) => x.kind === 'good'); n.checkups = n.checkups.map((k) => (k.id === 'k5' && !k.items.some((x) => x.kind === 'good') ? { ...k, items: [...k.items, ...demo] } : k)); }
+  // Stari jelovnik (namirnice po obroku) zamenjen je planovima ishrane sa slobodnim tekstom i receptima
+  if (!d.mealPlans) n.plans = s.plans;
   return n; };
 const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.clients && d?.programs && d?.checkups && d?.admins) return migrate(d); } catch {} return seed(); };
 const Ctx = createContext(null);

@@ -20,12 +20,25 @@ Kad dođe bekend, menja se samo taj deo.
 | `src/checkup.jsx` | Unos i prikaz pregleda |
 | `src/plan.jsx` | Plan sa kontrole, preparati |
 | `src/programs.jsx`, `src/builder.jsx`, `src/doc.jsx` | Programi i editor |
-| `src/nutrition.jsx`, `src/foods.js`, `src/files.js`, `src/pdf.js` | Namirnice, ishrana, uvoz izveštaja |
+| `src/nutrition.jsx`, `src/foods.js`, `src/files.js`, `src/pdf.js` | Namirnice sa uređaja, uvoz izveštaja |
+| `src/meals.jsx`, `src/meals-data.js` | Planovi ishrane: biblioteka, builder, recepti, dodela klijentu |
 | `src/goods.jsx`, `src/goods-data.js` | Prirodni proizvodi i „Moj dom“ (trenutno isključeno) |
 | `src/features.js` | Prekidači za uključivanje i isključivanje modula |
 | `scripts/icons.mjs` | Izdvaja korišćene ikonice pre pokretanja |
 
 ## Odluke
+
+**Planovi ishrane rade kao papirni plan (decembar 2026).**
+Plan je tabela nedelje (obroci × dani) sa slobodnim tekstom, kao plan koji nutricionista
+danas šalje u PDF-u, uz pravila „Svaki dan“ i recepte.
+
+- Plan se pravi jednom u biblioteci (meni „Planovi ishrane“) i dodeljuje klijentima.
+  Klijent dobija svoju kopiju, koja se može prilagoditi samo njemu, bez promene šablona.
+- Recepti su zajednički za sve planove. Obrok koji pomene naziv recepta sam dobija link
+  (prepoznaje i padeže, npr. „krema protiv anemije“), a link se može i ručno izabrati.
+- Plan klijenta se proverava naspram njegove liste namirnica: negativne namirnice i alergije
+  se prikazuju adminu kao upozorenje. Klijent upozorenja ne vidi.
+- Stari jelovnik (namirnice sa uređaja po obroku i automatski predlog) je uklonjen.
 
 **Prirodni proizvodi su isključeni za MVP (decembar 2026).**
 Prva verzija izlazi bez modula „Prirodni proizvodi“ (admin katalog i klijentski „Moj dom“),

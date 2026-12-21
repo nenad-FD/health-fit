@@ -61,31 +61,3 @@ export const changes = (prev, cur) => { if (!prev) return []; const m = new Map(
 
 export const DAYS = ['Ponedeljak', 'Utorak', 'Sreda', 'Četvrtak', 'Petak', 'Subota', 'Nedelja'];
 export const MEALS = [['Doručak', 'ph:coffee-duotone'], ['Užina', 'ph:orange-duotone'], ['Ručak', 'ph:bowl-steam-duotone'], ['Popodnevna užina', 'ph:nut-duotone'], ['Večera', 'ph:moon-stars-duotone']];
-export const emptyWeek = () => DAYS.map(() => MEALS.map(() => ({ foods: [], note: '' })));
-export const planIssue = (name, list, client) => {
-  const hit = list?.items.filter((x) => key(x.n) === key(name)) ?? []; const al = check(hit[0] ?? { n: name, c: '' }, client);
-  if (al.hide) return al.why; if (hit.some((x) => x.s === 'X')) return 'Negativno na trenutnoj listi'; return null;
-};
-
-const ROLE = {
-  kasa: ['Ovsena kaša sa vodom', 'Kaša od prosa', 'Kuvana heljda', 'Pire od pirinča na vodi', 'Ovsena kaša sa mlekom', 'Griz na vodi', 'Kaša od heljde'],
-  voce: ['Ananas', 'Šljiva', 'Sušeno voće', 'Jabuka', 'Kruška', 'Borovnica', 'Kivi', 'Breskva', 'Mandarina', 'Banana'],
-  seme: ['Semenke suncokreta', 'Seme bundeve', 'Susam', 'Badem', 'Vodeni orašak', 'Lan', 'Orah'],
-  jaja: ['Omlet pripremljen na pari', 'Jela od celih jaja', 'Omlet'], hleb: ['Hleb od pirinčanog brašna', 'Hleb bez kvasca', 'Ražani hleb', 'Integralni dvopek'],
-  sir: ['Nemasni sir', 'Ovčji sir', 'Krem sir', 'Tofu (sojin sir)', 'Mocarela sir'], mlecno: ['Kefir (3,5% mlečne masti)', 'Voćni jogurt (bez šećera)', 'Mleko na bazi soje', 'Kiselo mleko', 'Surutka'],
-  meso: ['Piletina', 'Ćuretina', 'Zec', 'Kuvana govedina', 'Kuvana meso peradi'], riba: ['Šaran', 'List', 'Riba na pari', 'Zubatica', 'Oslić', 'Losos', 'Smuđ'],
-  prilog: ['Mladi krompir', 'Kuvana heljda', 'Kus-kus', 'Krompir kuvan u ljusci', 'Kuvano zrno ječma', 'Smeđi pirinač', 'Ekspandirani pirinač'],
-  povrce: ['Povrće pripremljeno na pari', 'Šparoge', 'Dinstano povrće', 'Tikvica', 'Brokoli', 'Šargarepa', 'Krastavac', 'Karfiol'], supa: ['Supa od povrća', 'Pileća supa', 'Krem supa od povrća', 'Čorba sa povrćem'],
-};
-const WEEK = [['kasa voce seme', 'jaja hleb povrce', 'hleb sir povrce'], ['voce seme', 'voce'], ['meso prilog povrce', 'riba prilog povrce', 'supa meso prilog'], ['mlecno voce', 'mlecno seme'], ['riba povrce', 'supa hleb', 'sir povrce hleb']];
-/**
- * Predlog nedelje iz dozvoljenih namirnica. Ovde kasnije ide poziv AI servisa:
- * isti ulaz (ok = dozvoljene namirnice) i isti izlaz (7 dana × 5 obroka, { foods, note }).
- * Rezultat AI servisa obavezno ponovo proveriti kroz planIssue pre objavljivanja.
- */
-export function suggestWeek(ok) {
-  const s = new Map(ok.filter((x) => x.s !== 'X').map((x) => [key(x.n), x])); const bad = new Set(ok.filter((x) => x.s === 'X').map((x) => key(x.n)));
-  const pool = Object.fromEntries(Object.entries(ROLE).map(([r, names]) => { const a = names.filter((n) => s.has(key(n)) && !bad.has(key(n))); const p = a.filter((n) => s.get(key(n)).s === 'P'); return [r, [...p, ...a.filter((n) => !p.includes(n))].slice(0, Math.max(4, p.length))]; }));
-  const at = {};
-  return DAYS.map((_, d) => { const used = new Set(); return MEALS.map((_, m) => ({ note: '', foods: WEEK[m][d % WEEK[m].length].split(' ').map((r) => { const a = pool[r]; for (let i = 0; i < a.length; i++) { const n = a[(at[r] = (at[r] ?? -1) + 1) % a.length]; if (!used.has(n)) { used.add(n); return n; } } return null; }).filter(Boolean) })); });
-}
