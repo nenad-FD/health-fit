@@ -1,0 +1,882 @@
+Pozitivno
+Meso i mesna jela
+Zec
+Ćuretina
+Piletina
+Srce
+Jezik
+Pluća
+Želudac
+Riba i riblja jela
+Grgeč
+Lignje
+Iverak
+Karaš
+Šaran
+Keta
+Kostelj
+Škampi
+Krabe
+Deverika
+Zubatica
+Dagnje
+Aljaski bakalar
+Morski grgeč
+Bakalar Navaga
+Hobotnica
+List
+Rečni rak
+Papalina
+Haringa
+Riba na pari
+Crveni kavijar
+Čorbe, Supe
+Čorba od preradjevina
+Čorba sa povrćem
+Krem supa od povrća
+Pileća supa
+Supa od ribljeg mesa
+Supa od povrća
+Mesne krem supe sa povrćem i razlicitim ceralijama
+Povrćne supe na želatinastom bujonu
+Vegeterianska supa bez soli
+Supe od žitarica sa prerađevinama i povrćem
+Krem supe od morskih plodova
+Riblje krem supe
+Supe od prerađevina
+Sosevi i prelivi
+Začinjeni sosovi
+Pića
+Kakao
+Mlečne kiflice
+Kiflice sa bobičastim voćem
+Voćni kompot
+Kompot od svežeg ili rendanog voća
+Obična voda
+Lekovita mineralna voda
+Voćna pića
+Napitak od biljke dog rose
+Kompot od sušenog voća
+Kaša od pšeničnih mekinja
+Sirup od šipka
+Sokovi sa pulpom
+Sok od grožđa
+Sok od šipka
+Sok od jabuke
+Sok od pomorandže
+Voćni sirupi
+Hladna voćna pića
+Pekarski proizvodi
+Hleb bez kvasca
+Hleb bez proteina
+Voće i povrće
+Ananas
+Šljiva
+Aronija
+Semenke suncokreta
+Broskva
+Vinova loza
+Dinstano povrće
+Povrće pripremljeno na pari
+Sušeno voće
+Kuvani krompir
+Mladi krompir
+Krompir kuvan u ljusci
+Pahuljice i zrno od žitarica
+Ječam
+Griz
+Kaša
+Ekspandirani pirinač
+Hleb od pirinčanog brašna
+Nudle od heljde
+Durum pšenice
+Brašno od pšeničnih klica
+Pasta sa Čičokom
+Kukuruz
+Kukuruz i povrće
+Kratko kuvani ovas
+Ovsene pahuljice
+Brašno od mlevenih ovsenih pahulja
+Kus-kus
+Kuvana heljda
+Proso kaša sa mlekom
+Kaša od prosa
+Pire od pirinča sa mlekom
+Pire od pirinča na vodi
+Pšenična kaša sa vodom
+Kaša od fino mlevenog ječma
+Kaša od fino mlevenog ječma na vodi
+Kuvano zrno ječma
+Griz na vodi
+Ovsena kaša sa mlekom
+Ovsena kaša sa vodom
+Sušeni grašak
+Leblebija
+Soja
+Beli pasulj
+Začini, arome
+Cimet
+Šisandra
+Matičnjak
+Novozelandski spanać
+Ruzmarin
+Zelena salata
+Šparoge
+Mirođija
+Kadulja
+Kiseljak
+Bedrinac
+Miloduh
+Krbuljica
+Kurkuma
+Divlji peršun
+Komorač
+Biljka mačji brkovi
+Sedmolist
+Estragon
+Pečurke
+Mitake pečurke
+Hrastova sjajnica
+Kordiceps
+Orasi
+Badem
+Pistaći
+Vodeni orašak
+Muškatni oraščić
+Pinjola
+Orah makadamije
+Pekan
+Susam
+Seme bundeve
+Suncokret seme
+Ulje
+Puter od kikirikija
+Bademovo ulje
+Sojino ulje
+Ulje čička
+Mleko i mlečni proizvodi
+Mleko na bazi soje
+Voćni jogurt (bez šećera)
+Kefir (3,5% mlečne masti)
+Krem sir
+Nemasni sir
+Harz sir
+Limburger sir (20% mlečne masti)
+Mainzer sir
+Maskarpone sir
+Romadur sir, sadržaj masti 30%
+Feta sir (40% mlečne masti)
+Krem sir
+Kamember sir, sadržaj masti 60%
+Jarlsberg sir
+Grijer sir
+Ovčji sir
+Renet sir (sadržaj mlečne masti 30%)
+Švapski sir
+Proizvodi, sagorevači masti
+Mineralna voda
+Lešnik
+Ananas
+Konditorski proizvodi
+Mlečna čokolada sa lešnicima
+Ovsene kaše
+Voćni džem
+Torte sa orasima
+Čokoladni vafli
+Beli med
+Med od bagrema
+Jaja
+Jela od celih jaja
+Omlet pripremljen na pari
+Lekovito bilje
+Crvena hudika
+Kantarion
+Poligonum
+Crna aronija
+Kozokrvnica
+Zmijska trava
+Divlji kesten
+Kalendula
+Divizma
+Zlatni koren
+Epilobium
+Lavanda
+Šisandra
+Đurđevak
+Guščja steza
+Lan
+Veliki čičak
+Lanilist
+Korean mint
+Malina
+Malina
+Podbel
+Nana
+Kleka
+Maslačak
+Paškanat
+Patuljasti ruzmarin
+Poljska ljubičica
+Majčina dušica
+Beli luk
+Engleska kiselica
+Neutralno
+Meso i mesna jela
+Jetra
+Bubrezi
+Kuvana govedina
+Govedina na pari
+Pečena govedina
+Kuvana svinjetina
+Svinjetina na pari
+Pečena svinjetina
+Kuvana ovčetina
+Ovčetina na pari
+Pečena ovčetina
+Kuvana meso peradi
+Ptičje meso na pari
+Pečeno meso peradi
+Pržena govedina
+Pržena svinjetina
+Pržena ovčetina
+Dimljeno meso
+Konzervirano meso
+Riba i riblja jela
+Sibirski beli losos
+Inćuni
+Grbavi losos
+Cipli
+Mala morska riba
+Jastog
+Losos
+Cipal
+Manić
+Klen
+mahi-mahi
+Lancet fish
+Grgeč
+Jesetra
+Bakalar Slanovodni
+Bodorka
+Evropski šaran
+Sardina
+Losos
+Losos Cisco
+Skuša
+Som
+Trnobok
+Dugonosa kečiga
+Smuđ
+Morski krastavac
+Bakalar
+Jegulja
+Oslić
+Jaz
+Kuvana riba
+Grilovana riba
+Crni kavijar
+Alga nori
+Konzervirana riba
+Čorbe, Supe
+Kaša sa cerealijama
+Mesna čorba sa malo masti
+Bogata čorba
+Riblja čorba
+Riblja čorba od masnih sorti ribe
+Supe od nemasnog mesa
+Supa od pečuraka i povrća
+Supe sa nemasnim ili slabo masnim mesom ili ribom sa dodatkom želatinastog bujona, griza ili pirinča
+Supe sa mahunarkama
+Supe od žitarica na slanim mesnim, ribljim ili pilećim bujonima
+Krem supe sa žitaricama
+Kremn supe od griza sa mlekom
+Sosevi i prelivi
+Sosovi od mesnog bujona
+Sos od bujona od gljiva
+Stono sirće
+Sirće od slada
+Sirće od trske
+Pića
+Belo vino
+Brendi
+Vermut
+Viski
+Konjak
+Crveno vino
+Liker
+Pivo
+Slatko crveno portugalsko vino
+Rum
+Šampanjac
+Gazirana pića
+Kvas
+Jaka domaća kafa
+Domaća kafa sa mlekom
+Sokovi od povrća
+Sok od bobičastog voća
+Zeleni čaj
+Crni čaj
+Voćni čaj
+Pekarski proizvodi
+Beli hleb
+Ražani hleb
+Beli hleb (grubo mleveno brašno)
+Raženi i beli hleb (sa mekinjama)
+Hleb sa ovsenim brašnom
+Dvopek od belog hleba
+Dvopek od raženog hleba
+Integralni dvopek
+Suvi keks
+Integralne rolnice i lepinje
+Biskvit torta
+Pečene lepinje
+Tortilja
+Voće i povrće
+Artičoka
+Kajsija
+Dunja
+Aktinidja
+Lubenica
+Šipak
+Pasji trn
+Zelena salata
+Skorzonera
+Glog
+Jagoda
+Crna zova
+Grožđe
+Višnja
+Maljava višnja
+Sibirska crna mahunica
+Plava borovnica
+Šipak
+Grejpfrut
+Kruška
+Čičoka
+Durijan
+Dinja
+Kupina
+Jagoda
+Suvo grožđe
+Šipak
+Mušmula
+Tikvica
+Crvena udika
+Kapar
+Kupus
+Brokoli
+Prokelj
+Keleraba
+Crveni kupus
+Karfiol
+Kesten
+Kivi
+Dren
+Klementina
+Jagoda
+Brusnica
+Artička kupina
+Kokos
+Divlja kupina
+Žuta tikvica
+Ogrozd
+Susam
+Kumkvat
+Tikva
+Limeta
+Limkvat
+Limun
+Liči
+Mladi luk
+Crni luk
+Lufa
+Malina
+Gorka dinja
+Mango
+Blitva
+Mandarina
+Marakuja
+Maslina
+Kleka
+Šargarepa
+Žuta malina
+Mušmula
+Nektarina
+Pasiji trn
+Ribizla
+Krastavac
+Masline
+Pomelo
+Papaja
+Tikva
+Pepino
+Čili
+Slatka paprika
+Breskva
+Divlja kupina
+Divlja narandža
+Paradajiz
+Rambutan
+Rotkvica
+Daikon rotkva
+Rotkva
+Japanska rotkvica (bela)
+Soja
+Boranija
+Čistac
+Ukrasni grašak
+Tamarilo
+Trnina
+Unabi
+Sušena kajsija
+Feđoja
+Fizalis
+Datum
+Japanska jabuka
+Divlji krastavac
+Tikvica
+Čajota
+Trešnja
+Čerimoja
+Borovnica
+Suva šljiva
+Beli luk
+Badem
+Dud
+Jabuka
+Kuvano povrće
+Grilovano povrće
+Sirovo povrće
+Povrće iz konzerve
+Turšija
+Pečeni krompir
+Pahuljice i zrno od žitarica
+Zrno raži
+Musli
+Pšenica
+Heljda
+Kaša od spelte
+Musli bez šećera
+Musli sa čokoladom
+Beli pirinač dugog zrna
+Beli pirinač okruglog zrna
+Pirinač za brzo kuvanje
+Divlji pirinač
+Smeđi pirinač
+Pirinač pripremljen na pari
+Pirinčane pahuljice
+Pirinčane mekinje
+Pirinčano brašno
+Peciva od pirinčanog brašna
+Kaša od heljde
+Ječmeno brašno
+Ovsena kaša
+Ovsene mekinje
+Pšenična kaša
+Pšenične nudle i testenine
+Pšenične klice
+Pšenične mekinje
+Peciva od pšeničnih mekinja
+Pšenično brašno
+Ekspandirani proso
+Proso
+Palenta
+Kukuruzni skrob
+Kratko kuvana heljda
+Kornfleks
+Ovsene pahuljice spremne za kuvanje
+Kukuruzni čips
+Pirinčani krekeri
+Štir
+Crvena soja
+Kuvana heljda sa mlekom
+Pšenična kaša sa mlekom
+Kuvano zrno ječma sa mlekom
+Griz sa mlekom
+Kukuruzna kaša
+Azuki pasulj
+Sušeni pasulj
+Crveni pasulj
+Crni pasulj
+Pinto pasulj
+Začini, arome
+Bosiljak
+Peršun
+Blitva
+Đumbir
+Kardamon
+Lovorov list
+Nana
+Paškanat
+Rabarbara
+Majčina dušica
+Šafran
+Spanać
+Anis
+Baštenska ruta
+Komorač
+Čubar
+Zelena salata Kristal
+Pečurke
+Vrganj
+Mlečnice
+Lisičarka
+Žuti vrganj
+Vrganj
+Medeni agaric
+Šampinjoni
+Narandžasta kapica
+Rujnica
+Morel i elfinovo sedlo
+Tartuf
+Šitake
+Orasi
+Pekan
+Koštice kajsije
+Indijski orah
+Hickori
+Brazilski orah
+Lan
+Ulje
+Kokosovo ulje
+Ulje lešnika
+Laneno ulje
+Maslinovo ulje
+Palmino ulje
+Suncokretovo ulje
+Ulje od pšeničnih klica
+Ulje od semenki bundeve
+Ulje od pamučnog semena
+Suncokretovo ulje
+Englesko orahovo ulje
+Ulje konoplje
+Ulje anisa
+Ulje slačice
+Ulje kardamoma
+Kedrovo ulje
+Lovorovo ulje
+Ulje majorana
+Maslac od kopra
+Ulje belog luka
+Ulje od žalfije
+Istopljen puter
+Puter od kikirikija
+Svinjska mast
+Goveđa mast
+Mleko i mlečni proizvodi
+Pasterizovano mleko
+Obrano mleko
+Kozje mleko
+Kondenzovano mleko sa šećerom
+Krem jogurt
+Voćni jogurt
+Jogurt (3,5% mlečne masti)
+Jogurt sa niskim udelom mlečne masti
+Nemasni voćni jogurt
+Nemasni kefir
+Kiselo mleko
+Surutka
+Slatka pavlaka
+Kisela pavlaka
+Pavlaka (10% mlečne masti)
+Sitni sir (40
+Namaz od soje
+Tofu (sojin sir)
+Kačkavalj (50% mlečne masti)
+Buđavi sir (70% mlečne masti)
+Planinski sir (45% mlečne masti)
+Domaći sir
+Kambozola sir (70% mlečne masti)
+Parmezan (32% mlečne masti)
+Romadur sir (20% mlečne masti)
+Romadur sir, sadržaj masti 50%
+Sir sa vrganjima (50% mlečne masti)
+Tilsiter sir 30%
+Edamer sir (30% mlečne masti)
+Sir sa plavom plesni
+Kamember sir
+Čedar sir
+Kolbi sir
+Ementaler sir
+Ementaler sir, sadržaj masti 45%
+Gauda sir
+Monterej Džek sir
+Mocarela sir
+Munster sir
+Nefšatel sir
+Provolone sir
+Rikota sira
+Švajcarski sir
+Seoski sir (domaći, presovani)
+Topljeni sir
+Kozji sir, sadržaj masti 45%
+Renet sir (sadržaj mlečne masti 45%)
+Proizvodi, sagorevači masti
+Avokado
+Zelene masline
+Crne masline
+Brazilski orah
+Orah
+Pekan
+Puter od kikirikija
+Pasta od soje
+Konditorski proizvodi
+Kakao
+Gorka čokolada (70% kakaa)
+Mlečna čokolada
+Čokolada sa orasima
+Punomasni sladoled
+Marzipan, nugat
+Smoki sa kikirikijem
+Škotski kolačići
+Pita s jabukama
+Raženi kolačići
+Kolač sa orasima
+Med od heljde
+Med od vresa
+Med od raznih biljaka
+Maršmelov
+Voćni žele
+Jaja
+Omlet
+Jela od utučenih belanaca
+Omlet pripremljen na ulju
+Žumance
+Jaja prepelice
+Pečena jaja na ulju
+Guščija jaja
+Nojeva jaja
+Lekovito bilje
+Kadulja
+Oman
+Miloduh
+Hrastova kora
+Različak
+Divlja brusnica
+Valerijana
+Drvo japanske angelike
+Aloja
+Anis
+Beli slez
+Iđirot
+Gorocvet
+Labradorski čaj
+Šimširika
+Bosiljak
+Smilje
+Obična breza
+Ortilija sekunda
+Kukuta
+Slakovi
+Gorka detelina
+Godži
+Hajdučka trava
+Origano
+Kokotac
+Tatula
+Tisa
+Žavornjak
+Ženšen
+Kantarion
+Čuvarkuća
+Kičica
+Zlatni brk
+Kiprovina
+Briofilumi
+Kopriva
+Zlatni brk
+Jarčija trava
+Korijander
+Crvena detelina
+Dren
+Selen
+Matičnjak
+Sapunjača
+Pasji trn
+Ovas
+Bela imela
+Orah
+Orthilia secunda
+slučajni korov
+Peleni
+Kaloper
+Pirevina
+Mlečni čkalj
+Petrovac
+Koren mirođije
+Ren
+Divlja cikorija
+Koziji rogovi
+Magareći trn
+Mlečni Čkalj
+Sibirski ženšen
+Ehinacea
+Negativno
+Meso i mesna jela
+Guska
+Divljač
+Zečetina
+Riba i riblja jela
+Tunjevina
+Školjke
+Pastrmka
+Štuka
+Morski češalj
+Sipa
+Školjka Rapa
+Pržena riba
+Alge
+Čorbe, Supe
+Mesna čorba
+Supa od mahunarki
+Čorba od pečuraka
+Boršč
+Kupus čorba
+Hladna čorba sa kefirom
+Supa od krastavaca (Rassolnik)
+Supa od kisleg kupusa
+Supa od cvekle
+Goveđa supa Solyanka
+Bogata supa
+Supe od masnog mesa
+Supe sa kiseljakom, španatom
+Sosevi i prelivi
+Senf
+Majonez
+Začinjeni sosovi
+Mlečni sos
+Masni sosovi
+Sos od ribljeg bujona
+Obična so
+Jabukovo sirće
+Pirinčano sirće
+Soja sos
+Balzamiko sirće
+Vinsko sirće
+Jodirana so
+Pića
+Alkoholna pića (miks)
+Vodka
+Koka-kola
+Kafa bez kofeina
+Gazirana mineralna voda
+Pekarski proizvodi
+Raženi hleb (grubo mleveno brašno)
+Hleb sa kukuruznim brašnom
+Demineralizovani hleb sa mekinjama
+Voće i povrće
+Akebija
+Ambarela
+Avokado
+Ringlov
+Pomorandža
+Patlidžan
+Gumbo
+Banana
+Batat
+Crvena ribizla
+Crna ribizla
+Cvekla
+Prženi krompir
+Pahuljice i zrno od žitarica
+Musli sa šećerom
+Basmati pirinač
+Slane kokice
+Krekeri od pšeničnog brašna
+Ostrige sa povrćem
+Proso
+Pasulj
+Sočivo
+Grašak
+Boranija
+Beli pasulj
+Boranija
+Mungo pasulj
+Leblebija
+Lima pasulj
+Crvena soja
+Beli pasulj
+Začini, arome
+Piment
+Vanila
+Karanfilić
+Senf
+Origano
+Peršun
+Kopriva
+Majoran
+Ljuta paprika
+Peršun
+Celer
+Cikorija
+Radič
+Zvezdasti anis
+Koluria
+Potočarka
+Biljka pčelinji balzam
+Rukola
+Kardamin hirsuta
+Hajdučica
+Endivija
+Lazarkinja
+Pečurke
+Bukovača
+Smeđi vrganj
+Zekice
+Orasi
+Kikiriki
+Lešnik
+Pitomi kesten
+Kokos
+Puter od kikirikija
+Ulje
+Margarin, 50% masti
+Margarin
+Dijetalni margarin
+Susamovo ulje
+Ulje od uljane repice
+Ulje od avokada
+Ulje karanfililića
+Ulje koromača
+Mlečni puter
+Ulje od jetre bakalara
+Mleko i mlečni proizvodi
+Parmezan
+Bri sir
+Edamer sir
+Konditorski proizvodi
+Torte
+Lešnik krem
+Torta sa patišpanjom
+Krofne
+Proizvodi od prhkog testa
+Torta sa šlagom
+Vafli
+Pšenični krekeri
+Voćni slatkiši
+Suncokretov med
+Jaja
+Pečena jaja
+Jaja umućena sa mlekom
+Belance
+Pačija jaja
+Ćureća jaja
+Lekovito bilje
+Jaglac
+Lipa u obliku srca
+Obični krstušac
+Divlji grašak
+Indijska slačica
+Crveni glog
+Planinska arnika
+Ostruga
+Trputac
+Peršun
+Srdačica
+Kamilica
+Рабарбара
+Beli bor
+Kim
+Osjak
+Hmelj
+Rusa
