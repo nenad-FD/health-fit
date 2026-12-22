@@ -2,12 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dayjs from 'dayjs';
 import { alpha } from '@mui/material/styles';
-import { Box, Button, ButtonBase, Card, IconButton, InputAdornment, InputBase, MenuItem, Stack, TextField, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Card, InputAdornment, InputBase, MenuItem, Stack, TextField, Tooltip, Typography } from '@mui/material';
 import { go, uid, useStore } from './store';
 import { Confirm, Empty, Grid, Head, Icon, Label, RowMenu, full, menuIcons, plural } from './ui';
 import { fold } from './foods';
 import { RECIPE_CATS, catOf, newRecipe, recipeUse } from './meals-data';
-import { RecipeMeta, RecipeTile, RecipeView, Tile } from './meals';
+import { RecipeMeta, RecipeView, Rows, Tile } from './meals';
 
 const iso = () => dayjs().format('YYYY-MM-DD');
 const plansN = (n) => plural(n, 'plan', 'plana', 'planova');
@@ -51,22 +51,6 @@ function DeleteRecipe({ r, onClose, after }) {
   return <Confirm open={!!r} title="Brisanje recepta" onClose={onClose} onOk={() => { remove('recipes', r.id, 'Recept je obrisan'); after?.(); }}>Obrisaćete recept <b>{r?.name}</b>.{n > 0 && ` Koristi se u ${plansN(n)}: obroci ostaju, ali bez linka na recept.`}</Confirm>;
 }
 
-// Lista redova koja se uređuje na mestu: Enter dodaje novi red, Backspace u praznom redu ga briše
-function Rows({ items, onChange, placeholder, numbered, label }) {
-  const refs = useRef([]); const [focus, setFocus] = useState(null);
-  useEffect(() => { if (focus != null) { refs.current[focus]?.focus(); setFocus(null); } }, [focus]);
-  const set = (i, x) => onChange(items.map((y, j) => (j === i ? x : y)));
-  const rows = items.length ? items : [''];
-  return <Stack sx={{ gap: 0.5 }}>{rows.map((x, i) => <Stack key={i} direction="row" sx={{ gap: 1.5, alignItems: 'flex-start', py: 0.75, borderBottom: '1px dashed', borderColor: 'divider', '&:hover .del, &:focus-within .del': { opacity: 1 } }}>
-    {numbered ? <Box sx={{ width: 26, height: 26, borderRadius: 26, flexShrink: 0, display: 'grid', placeItems: 'center', bgcolor: 'text.primary', color: 'background.paper', fontSize: 13, fontWeight: 700 }}>{i + 1}</Box> : <Icon i="solar:check-circle-bold" size={18} sx={{ color: 'primary.main', mt: '4px' }} />}
-    <InputBase inputRef={(el) => { refs.current[i] = el; }} multiline fullWidth value={x} placeholder={placeholder} inputProps={{ 'aria-label': `${label} ${i + 1}` }} sx={{ p: 0, fontSize: 15, lineHeight: 1.6 }}
-      onChange={(e) => (items.length ? set(i, e.target.value.replace(/\n/g, '')) : onChange([e.target.value.replace(/\n/g, '')]))}
-      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); const a = [...rows]; a.splice(i + 1, 0, ''); onChange(a); setFocus(i + 1); } else if (e.key === 'Backspace' && !x && rows.length > 1) { e.preventDefault(); onChange(rows.filter((_, j) => j !== i)); setFocus(Math.max(0, i - 1)); } }} />
-    {rows.length > 1 && <IconButton size="small" className="del" aria-label={`Ukloni: ${label} ${i + 1}`} onClick={() => onChange(rows.filter((_, j) => j !== i))} sx={{ opacity: 0, '@media (hover: none)': { opacity: 1 } }}><Icon i="solar:close-circle-bold" size={18} /></IconButton>}
-  </Stack>)}
-    <Button startIcon={<Icon i="solar:add-circle-bold" />} onClick={() => { onChange([...rows, '']); setFocus(rows.length); }} sx={{ alignSelf: 'flex-start', ml: -1, mt: 0.5 }}>{numbered ? 'Dodaj korak' : 'Dodaj sastojak'}</Button></Stack>;
-}
-
 export function RecipePage({ id }) {
   const { db, save } = useStore(); const stored = db.recipes.find((r) => r.id === id);
   const [r, setR] = useState(() => stored ?? { id, ...newRecipe() }); const [state, setState] = useState(stored ? 'saved' : 'new'); const [preview, setPreview] = useState(false); const [del, setDel] = useState(null); const [over, setOver] = useState(false);
@@ -104,8 +88,8 @@ export function RecipePage({ id }) {
         </Box>
       </Card>
       <Stack sx={{ gap: 3, position: { md: 'sticky' }, top: { md: 84 } }}>
-        <Card sx={{ p: 3 }}><Typography variant="subtitle1" component="h2">Koristi se u</Typography><Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>{uses.length ? 'Izmena recepta važi u svim ovim planovima.' : 'Recept još nije ni u jednom planu.'}</Typography>
-          <Stack sx={{ gap: 0.5, mx: -1 }}>{uses.map(({ p, tpl }) => { const c = !tpl && client(p); return <ButtonBase key={p.id} onClick={() => go(tpl ? 'ishrana-' + p.id : `klijent-${p.clientId}-ishrana`)} sx={{ p: 1, gap: 1.5, borderRadius: 1.5, justifyContent: 'flex-start', textAlign: 'left', '&:hover': { bgcolor: 'action.hover' } }}><Tile i={tpl ? 'ph:bowl-food-duotone' : 'solar:user-bold-duotone'} s={36} tone={tpl ? 'primary' : 'info'} /><Box sx={{ minWidth: 0, flexGrow: 1 }}><Typography variant="subtitle2" noWrap>{tpl ? p.name : c ? full(c) : 'Klijent'}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap component="div">{tpl ? 'Šablon u biblioteci' : p.name}</Typography></Box>{!tpl && p.status === 'published' && <Label color="success">Vidi</Label>}</ButtonBase>; })}</Stack></Card>
+        <Card sx={{ p: 3 }}><Typography variant="subtitle1" component="h2">Koristi se u</Typography><Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>{uses.length ? 'Izmena recepta važi u svim ovim planovima, osim u onome što je klijentu prilagođeno.' : 'Recept još nije ni u jednom planu.'}</Typography>
+          <Stack sx={{ gap: 0.5, mx: -1 }}>{uses.map(({ p, tpl }) => { const c = !tpl && client(p); return <ButtonBase key={p.id} onClick={() => go(tpl ? 'ishrana-' + p.id : `klijent-${p.clientId}-ishrana`)} sx={{ p: 1, gap: 1.5, borderRadius: 1.5, justifyContent: 'flex-start', textAlign: 'left', '&:hover': { bgcolor: 'action.hover' } }}><Tile i={tpl ? 'ph:bowl-food-duotone' : 'solar:user-bold-duotone'} s={36} tone={tpl ? 'primary' : 'info'} /><Box sx={{ minWidth: 0, flexGrow: 1 }}><Typography variant="subtitle2" noWrap>{tpl ? p.name : c ? full(c) : 'Klijent'}</Typography><Typography variant="caption" sx={{ color: 'text.secondary' }} noWrap component="div">{tpl ? 'Šablon u biblioteci' : p.name}</Typography></Box>{!tpl && p.recipeEdits?.[id] && <Tooltip title="Klijent ima svoju verziju recepta. Izmene polja koja su prilagođena ne stižu do njega."><span><Label color="warning">Prilagođeno</Label></span></Tooltip>}{!tpl && p.status === 'published' && <Label color="success">Vidi</Label>}</ButtonBase>; })}</Stack></Card>
         {stored && <Button color="error" variant="outlined" startIcon={<Icon i={menuIcons.del} />} onClick={() => setDel(stored)}>Obriši recept</Button>}
       </Stack>
     </Box>

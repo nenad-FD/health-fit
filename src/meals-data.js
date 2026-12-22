@@ -19,8 +19,14 @@ export const mentions = (text, name) => {
 // Recept uz obrok: ručno izabran (r), isključen (r = '-') ili prepoznat iz teksta
 export const recipeOf = (c, recipes) => {
   if (!c?.t?.trim() || c.r === '-') return null; if (c.r) return recipes.find((x) => x.id === c.r) ?? null;
-  return recipes.filter((x) => mentions(c.t, x.name)).sort((a, b) => b.name.length - a.name.length)[0] ?? null;
+  return recipes.filter((x) => mentions(c.t, x.name) || (x.alias && mentions(c.t, x.alias))).sort((a, b) => b.name.length - a.name.length)[0] ?? null;
 };
+// Recepti prilagođeni jednom klijentu: plan čuva samo izmenjena polja, ostalo dolazi iz biblioteke.
+// alias = naziv iz biblioteke, da obrok koji pominje originalni naziv i dalje nađe recept.
+export const RECIPE_FIELDS = ['name', 'ingredients', 'steps', 'note'];
+export const libFor = (plan, all) => (plan?.recipeEdits && Object.keys(plan.recipeEdits).length ? all.map((r) => { const e = plan.recipeEdits[r.id]; return e ? { ...r, ...e, alias: r.name, custom: true } : r; }) : all);
+const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '');
+export const diffRecipe = (orig, v) => { const e = Object.fromEntries(RECIPE_FIELDS.filter((k) => !same(orig[k], v[k])).map((k) => [k, v[k]])); return Object.keys(e).length ? e : null; };
 // Svi recepti koje klijent vidi: dodati ručno i oni na koje obroci upućuju
 export const planRecipes = (plan, all) => {
   const ids = new Set(plan.recipes);
@@ -49,7 +55,7 @@ export const RECIPE_CATS = { 'Doručak': ['ph:coffee-duotone', 'warning'], 'Uži
 export const catOf = (r) => RECIPE_CATS[r?.cat] ?? ['ph:chef-hat-duotone', 'primary'];
 export const newRecipe = (x) => ({ name: '', cat: 'Glavno jelo', time: '', serves: '', img: '', ingredients: [], steps: '', note: '', ...x });
 // Planovi (šabloni i planovi klijenata) u kojima se recept pojavljuje
-export const recipeUse = (id, db) => [...db.mealPlans.map((p) => ({ p, tpl: true })), ...db.plans.map((p) => ({ p, tpl: false }))].filter(({ p }) => planRecipes(p, db.recipes).some((r) => r.id === id));
+export const recipeUse = (id, db) => [...db.mealPlans.map((p) => ({ p, tpl: true })), ...db.plans.map((p) => ({ p, tpl: false }))].filter(({ p }) => planRecipes(p, libFor(p, db.recipes)).some((r) => r.id === id));
 const R = (id, name, cat, time, serves, ingredients, steps, note = '') => ({ id, name, cat, time, serves, img: '', ingredients, steps, note });
 export const recipes = [
   R('rc1', 'Juneća supa', 'Supe i čorbe', 120, 4, ['Junetina za supu', 'Veza zeleni', 'Crni luk', 'So, biber i začini po želji', 'Dosta mirođije'], 'Skuvati supu sa junetinom, vezom zeleni, crnim lukom, solju, biberom i začinima po želji. U supu staviti dosta mirođije.\nMeso iz supe poslužiti odvojeno, premazano senfom. Kao prilog dodati ren i salatu od rendane sveže šargarepe, začinjenu limunom i sa malo hladno ceđenog ulja.'),
@@ -78,6 +84,9 @@ const daily = [
   { id: 'd5', t: 'Večera najkasnije do 19h', r: '' },
 ];
 const base = { name: 'Gvožđe i hormonalni balans', desc: 'Lagan jelovnik bogat gvožđem, uz redovne obroke i ranu večeru. Količine su orijentacione, a namirnice iste grupe možete menjati.', slots: DEFAULT_SLOTS, weeks: [week1], daily, recipes: ['rc2'] };
+const clone = (x) => JSON.parse(JSON.stringify(x));
 const ago = (d) => dayjs().subtract(d, 'day').format('YYYY-MM-DD');
 export const mealPlans = [{ id: 'mp1', ...base, updatedAt: ago(9) }];
-export const clientPlans = [{ id: 'm1', clientId: 'c1', source: 'mp1', ...base, start: ago(8), status: 'published', updatedAt: ago(8) }];
+const jelena = clone(week1); [3, 4].forEach((d) => { jelena[d]['Doručak'].t = 'Čizkejk od malina'; });
+export const clientPlans = [{ id: 'm1', clientId: 'c1', source: 'mp1', ...base, weeks: [jelena], start: ago(8), status: 'published', updatedAt: ago(8),
+  recipeEdits: { rc7: { name: 'Čizkejk od malina', ingredients: ['150 g mladog kozijeg ili kravljeg sira, sa što manje mlečne masti', '2 supene kašike lanenog ulja', '1 supena kašika mlevenog lanenog semena', '1 kašičica meda', 'Šaka-dve malina, sveže ili smrznute'], steps: 'U multipraktiku sjediniti sir i ulje do glatke strukture. Ako je potrebno, dodati malo vode.\nLan samleti, umešati sa medom i dodati u smesu. Dodati maline i sve još jednom izblendati.' } } }];

@@ -51,6 +51,9 @@ danas šalje u PDF-u, uz pravila „Svaki dan“ i recepte.
 - Recepti su zajednički za sve planove i imaju svoju stavku u meniju, sa kategorijama,
   pretragom, slikom i spiskom planova u kojima se koriste. Obrok koji pomene naziv recepta sam dobija link
   (prepoznaje i padeže, npr. „krema protiv anemije“), a link se može i ručno izabrati.
+- Recept se može prilagoditi jednom klijentu (npr. maline umesto borovnica): u planu klijenta
+  klik na recept → „Recept za klijenta“. Plan čuva samo izmenjena polja (naziv, sastojci, priprema,
+  napomena), a original u biblioteci ostaje isti. Ostala polja i dalje prate biblioteku.
 - Plan klijenta se proverava naspram njegove liste namirnica: negativne namirnice i alergije
   se prikazuju adminu kao upozorenje. Klijent upozorenja ne vidi.
 - Stari jelovnik (namirnice sa uređaja po obroku i automatski predlog) je uklonjen.
