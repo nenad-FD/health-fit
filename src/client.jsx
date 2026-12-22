@@ -10,6 +10,7 @@ import { ClientDialog, DeleteClient } from './people';
 import { ItemsView, useCurrentPlan } from './plan';
 import { FoodsAdmin } from './nutrition';
 import { ClientMeals } from './meals';
+import { ClientForms } from './forms';
 
 export const useHistory = (id) => { const { db } = useStore(); return db.checkups.filter((k) => k.clientId === id).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)); };
 
@@ -61,9 +62,9 @@ export function ClientDetail({ client, tab = 'pregledi' }) {
         </Grid>
       </Stack>
       {(client.allergies.length > 0 || client.conditions) && <Stack direction="row" sx={{ px: 3, pb: 2.5, gap: 1, flexWrap: 'wrap', alignItems: 'center' }}><Icon i="solar:danger-triangle-bold" sx={{ color: 'warning.main' }} />{client.allergies.map((a) => <Label key={a} color="warning">{a}</Label>)}{client.conditions && <Label color="info">{client.conditions}</Label>}</Stack>}
-      <Tabs value={tab} onChange={(_, v) => { location.hash = `klijent-${client.id}` + (v === 'pregledi' ? '' : '-' + v); }} sx={{ px: 3, borderTop: 1, borderColor: 'divider' }}><Tab value="pregledi" label={`Pregledi (${list.length})`} /><Tab value="namirnice" label="Namirnice" /><Tab value="ishrana" label="Ishrana" /><Tab value="plan" label="Plan" /><Tab value="podaci" label="Lični podaci" /></Tabs>
+      <Tabs value={tab} onChange={(_, v) => { location.hash = `klijent-${client.id}` + (v === 'pregledi' ? '' : '-' + v); }} sx={{ px: 3, borderTop: 1, borderColor: 'divider' }}><Tab value="pregledi" label={`Pregledi (${list.length})`} /><Tab value="namirnice" label="Namirnice" /><Tab value="ishrana" label="Ishrana" /><Tab value="plan" label="Plan" /><Tab value="upitnici" label="Upitnici" /><Tab value="podaci" label="Lični podaci" /></Tabs>
     </Card>
-    {tab === 'namirnice' && <FoodsAdmin client={client} />}{tab === 'ishrana' && <ClientMeals client={client} />}
+    {tab === 'namirnice' && <FoodsAdmin client={client} />}{tab === 'ishrana' && <ClientMeals client={client} />}{tab === 'upitnici' && <ClientForms client={client} />}
     {tab === 'pregledi' && (list.length ? <Stack sx={{ gap: 3 }}><Summary client={client} list={list} /><Progress list={list} /><Card><Stack direction="row" sx={{ p: 3, justifyContent: 'space-between', alignItems: 'center' }}><Typography variant="h6" component="h2">Kontrolni pregledi</Typography></Stack><CheckupTable client={client} list={list} base={`pregled-${client.id}-`} /></Card></Stack>
       : <Card><Empty title="Još nema pregleda" text="Prvi pregled postavlja početne vrednosti sa kojima se porede sve kontrole." action={addBtn} /></Card>)}
     {tab === 'plan' && <Section title="Trenutni plan" sub={cur.last ? `Sa pregleda od ${fmt(cur.last.date)}` : undefined} action={cur.last ? <Button variant="outlined" onClick={() => go(`pregled-${client.id}-izmena-${cur.last.id}`)}>Izmeni na pregledu</Button> : <Button variant="contained" onClick={add}>Novi pregled</Button>}><ItemsView items={cur.items} /></Section>}

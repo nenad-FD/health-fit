@@ -23,11 +23,24 @@ Kad dođe bekend, menja se samo taj deo.
 | `src/nutrition.jsx`, `src/foods.js`, `src/files.js`, `src/pdf.js` | Namirnice sa uređaja, uvoz izveštaja |
 | `src/meals.jsx`, `src/meals-data.js` | Planovi ishrane: biblioteka, builder, dodela klijentu |
 | `src/recipes.jsx` | Recepti: biblioteka sa kategorijama i stranica recepta |
+| `src/forms.jsx`, `src/forms-data.js` | Upitnici: builder, slanje, odgovori, popunjavanje kod klijenta |
 | `src/goods.jsx`, `src/goods-data.js` | Prirodni proizvodi i „Moj dom“ (trenutno isključeno) |
 | `src/features.js` | Prekidači za uključivanje i isključivanje modula |
 | `scripts/icons.mjs` | Izdvaja korišćene ikonice pre pokretanja |
 
 ## Odluke
+
+**Upitnici (decembar 2026).**
+Admin pravi upitnike u builderu (kratak i duži odgovor, broj, jedan ili više izbora,
+skala od 1 do 5, naslovi odeljaka) i šalje ih jednom ili više klijenata.
+
+- Klijent dobija kopiju pitanja u trenutku slanja, pa izmene šablona ne menjaju već poslate upitnike.
+- Klijent popunjava u svom prostoru („Upitnici“, i podsetnik na početnoj). Odgovori se čuvaju
+  dok piše, a obavezna pitanja se proveravaju pri slanju.
+- Statusi: čeka odgovor, popunjava se, popunjen. Admin vidi i delimične odgovore i može da vrati
+  popunjen upitnik klijentu na dopunu.
+- Primer „Upitnik za prvi pregled“ je upitnik nutricionistkinje; „godine, visina, težina“ su
+  razdvojeni u tri brojčana pitanja, a krvna grupa je izbor.
 
 **Planovi ishrane rade kao papirni plan (decembar 2026).**
 Plan je tabela nedelje (obroci × dani) sa slobodnim tekstom, kao plan koji nutricionista

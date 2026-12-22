@@ -31,7 +31,7 @@ export function StoreProvider({ children }) {
     const before = db;
     setDb((d) => {
       const n = { ...d, [table]: d[table].filter((x) => x.id !== id) };
-      if (table === 'clients') for (const t of ['checkups', 'foodLists', 'plans']) n[t] = d[t].filter((x) => x.clientId !== id);
+      if (table === 'clients') for (const t of ['checkups', 'foodLists', 'plans', 'responses']) n[t] = d[t].filter((x) => x.clientId !== id);
       if (table === 'programs') n.clients = d.clients.map((c) => ({ ...c, programIds: c.programIds.filter((x) => x !== id) }));
       return n;
     });

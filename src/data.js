@@ -3,6 +3,7 @@ import { demoItems, goods } from './goods-data';
 import sample from './primer-izvestaja.txt?raw';
 import { parseReport } from './foods';
 import { clientPlans, mealPlans, recipes } from './meals-data';
+import { forms, responses } from './forms-data';
 const ago = (d) => dayjs().subtract(d, 'day').format('YYYY-MM-DD');
 const ahead = (d) => dayjs().add(d, 'day').format('YYYY-MM-DD');
 
@@ -113,4 +114,4 @@ const foodLists = [
   { id: 'l2', clientId: 'c1', checkupId: 'k5', date: ago(5), file: 'izvestaj-decembar.txt', status: 'published', items: report.items, conflicts: report.conflicts },
   { id: 'l1', clientId: 'c1', checkupId: 'k3', date: ago(76), file: 'izvestaj-oktobar.txt', status: 'published', items: report.items.map((x) => (BEFORE[x.n] ? { ...x, s: BEFORE[x.n] } : x)), conflicts: [] },
 ];
-export const seed = () => ({ clients, checkups, programs, admins, foodLists, plans: clientPlans, mealPlans, recipes, products, goods });
+export const seed = () => ({ clients, checkups, programs, admins, foodLists, plans: clientPlans, mealPlans, recipes, forms, responses, products, goods });
