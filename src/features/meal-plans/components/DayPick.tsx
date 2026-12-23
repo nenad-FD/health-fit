@@ -1,0 +1,5 @@
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import { todayIdx } from '@/shared/lib/date';
+import { DAYS } from '../constants';
+
+export const DayPick = ({ day, setDay, mark }: { day: number; setDay: (d: number) => void; mark?: boolean }) => <Stack direction="row" role="group" aria-label="Dan u nedelji" sx={{ gap: 1, mb: 3, overflowX: 'auto', p: '2px' }}>{DAYS.map((d, i) => { const on = i === day; return <ButtonBase key={d} aria-pressed={on} aria-label={d} onClick={() => setDay(i)} sx={{ flex: '1 0 60px', py: 1.25, borderRadius: 1.5, flexDirection: 'column', bgcolor: on ? 'text.primary' : 'background.neutral', color: on ? 'background.paper' : 'text.primary' }}><Typography variant="subtitle2"><Box component="span" sx={{ display: { xs: 'inline', md: 'none' } }}>{d.slice(0, 3)}</Box><Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>{d}</Box></Typography><Box sx={{ fontSize: 13, opacity: 0.8, minHeight: 20 }}>{mark && i === todayIdx() ? 'danas' : ''}</Box></ButtonBase>; })}</Stack>;

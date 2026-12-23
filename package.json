@@ -5,8 +5,9 @@
   "scripts": {
     "icons": "node scripts/icons.mjs",
     "dev": "node scripts/icons.mjs && vite",
-    "build": "node scripts/icons.mjs && vite build",
-    "preview": "vite preview"
+    "build": "node scripts/icons.mjs && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -33,7 +34,11 @@
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/solar": "^1.2.18",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^7.1.2",
     "vite": "^6.4.6"
   }
 }

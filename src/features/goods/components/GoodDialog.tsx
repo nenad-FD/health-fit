@@ -1,0 +1,22 @@
+import { useRef, useState } from 'react';
+import { Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, MenuItem, Stack, Switch, TextField, Typography } from '@mui/material';
+import { uid, useStore } from '@/shared/store/store';
+import { Grid, Icon } from '@/shared/ui';
+import { GCATS, SHAPES, TAGS } from '../constants';
+import { Pack } from './Pack';
+import type { Good } from '@/types';
+import type { FormEvent } from 'react';
+
+export function GoodDialog({ good, onClose }: { good: Partial<Good>; onClose: () => void }) {
+  const { save } = useStore(); const [v, setV] = useState<Omit<Good, 'id'> & { id?: string }>({ name: '', brand: '', cat: 'Lična nega', shape: 'pump', replaces: '', desc: '', ingredients: '', tags: [], where: '', warn: '', partner: false, image: '', ...good }); const [err, setErr] = useState<Record<string, string>>({}); const file = useRef<HTMLInputElement>(null);
+  const set = (p: Partial<Good>) => { setErr({}); setV((o) => ({ ...o, ...p })); }; const f = (k: 'name' | 'brand' | 'cat' | 'shape' | 'replaces' | 'desc' | 'ingredients' | 'where' | 'warn', label: string, p?: object) => <TextField id={'g-' + k} label={label} value={v[k]} onChange={(e) => set({ [k]: e.target.value })} error={!!err[k]} helperText={err[k]} fullWidth {...p} />;
+  const image = (x: File | undefined) => { if (!x?.type.startsWith('image/')) return; const im = new Image(); im.onload = () => { const s = Math.min(1, 560 / im.width); const c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d')!.drawImage(im, 0, 0, c.width, c.height); set({ image: c.toDataURL('image/webp', 0.75) }); URL.revokeObjectURL(im.src); }; im.src = URL.createObjectURL(x); };
+  const submit = (e: FormEvent) => { e.preventDefault(); const er: Record<string, string> = {}; if (!v.name.trim()) er.name = 'Unesite naziv'; if (!v.ingredients.trim()) er.ingredients = 'Potreban za proveru alergija'; if (Object.keys(er).length) return setErr(er); save('goods', { ...v, name: v.name.trim(), id: good.id ?? uid('g') }, good.id ? 'Proizvod je sačuvan' : 'Proizvod je dodat'); onClose(); };
+  return <Dialog open onClose={onClose} fullWidth maxWidth="md"><form onSubmit={submit} noValidate style={{ display: 'contents' }}><DialogTitle>{good.id ? 'Izmena proizvoda' : 'Novi proizvod'}</DialogTitle><DialogContent><Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: 'minmax(0,1fr)', md: '220px minmax(0,1fr)' }, pt: 1 }}>
+    <Stack sx={{ gap: 1.5 }}><Pack g={v} h={220} r={1.5} /><Button variant="outlined" startIcon={<Icon i="ri:image-line" />} onClick={() => file.current!.click()}>{v.image ? 'Promeni sliku' : 'Dodaj sliku'}</Button>{v.image ? <Button onClick={() => set({ image: '' })}>Ukloni sliku</Button> : f('shape', 'Crtež dok nema slike', { select: true, children: Object.entries(SHAPES).map(([k, t]) => <MenuItem key={k} value={k}>{t}</MenuItem>) })}<input ref={file} type="file" accept="image/*" aria-label="Slika proizvoda" hidden onChange={(e) => { image(e.target.files![0]); e.target.value = ''; }} /></Stack>
+    <Grid min={220} gap={2.5} sx={{ alignContent: 'start' }}>{f('name', 'Naziv')}{f('brand', 'Proizvođač')}{f('cat', 'Kategorija', { select: true, children: Object.keys(GCATS).map((k) => <MenuItem key={k} value={k}>{k}</MenuItem>) })}{f('replaces', 'Umesto čega')}
+      {f('ingredients', 'Sastav', { multiline: true, minRows: 2, sx: { gridColumn: '1/-1' }, placeholder: 'Kao na deklaraciji, odvojeno zarezom' })}{f('desc', 'Opis i upotreba', { multiline: true, minRows: 2, sx: { gridColumn: '1/-1' } })}
+      <Autocomplete id="g-tags" multiple freeSolo options={TAGS} value={v.tags} onChange={(_, x) => set({ tags: x })} renderInput={(p) => <TextField {...p} label="Oznake" helperText="Samo ono što piše na proizvodu" />} sx={{ gridColumn: '1/-1' }} />{f('where', 'Gde se kupuje')}{f('warn', 'Upozorenje')}
+      <Box sx={{ gridColumn: '1/-1' }}><FormControlLabel control={<Switch checked={v.partner} onChange={(e) => set({ partner: e.target.checked })} />} label="Sarađujemo sa proizvođačem" /><Typography variant="body2" sx={{ color: 'text.secondary' }}>Klijent uz proizvod vidi oznaku „Saradnja“.</Typography></Box></Grid>
+  </Box></DialogContent><DialogActions><Button variant="outlined" onClick={onClose}>Otkaži</Button><Button variant="contained" type="submit">Sačuvaj</Button></DialogActions></form></Dialog>;
+}

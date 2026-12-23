@@ -1,32 +1,47 @@
 # Health & Fit: prototip
 
-React 19, MUI 7, MUI X (grafikon, datumi), TipTap 3, Vite.
+React 19, TypeScript (strict), MUI 7, MUI X (grafikon, datumi), TipTap 3, Vite.
 
     npm install
-    npm run dev       # http://localhost:5173
-    npm run build     # gotova verzija u dist/, za Vercel
+    npm run dev        # http://localhost:5173
+    npm run typecheck  # provera tipova
+    npm run build      # provera tipova + gotova verzija u dist/, za Vercel
 
 Na Vercelu: Framework „Vite“, Build Command `npm run build`, Output `dist`.
 
-Podaci se za sada čuvaju u pregledaču (localStorage), kroz `src/store.jsx` i `src/data.js`.
+Podaci se za sada čuvaju u pregledaču (localStorage), kroz `src/shared/store` i `src/app/data`.
 Kad dođe bekend, menja se samo taj deo.
 
-| Fajl | Sadržaj |
+## Struktura
+
+Kod je podeljen po featureima. Import `@/…` znači `src/…`.
+
+    src/
+      main.tsx              ulazna tačka
+      app/                  App (tema, provideri), rute admina, layout (meni, zaglavlje, uloge),
+                            data/ (početni podaci i migracija sačuvanih podataka)
+      features/<feature>/   components/, hooks/, lib/ (logika bez React-a), constants.ts,
+                            seed.ts (primer podaci), index.ts (javni API featurea)
+      shared/               ui/ (komponente za više featurea), lib/ (format, tekst, datumi, fajlovi),
+                            store/ (podaci i ruter), hooks/, theme/, config/ (prekidači modula)
+      types/                tipovi koji se koriste na više mesta (Client, Checkup, MealPlan, Recipe…)
+
+| Feature | Sadržaj |
 | --- | --- |
-| `src/theme.js` | Boje, fontovi i izgled komponenti |
-| `src/layout.jsx` | Meni, zaglavlje, uloge |
-| `src/people.jsx` | Klijenti i administratori |
-| `src/client.jsx` | Profil klijenta, grafikon, pregledi |
-| `src/checkup.jsx` | Unos i prikaz pregleda |
-| `src/plan.jsx` | Plan sa kontrole, preparati |
-| `src/programs.jsx`, `src/builder.jsx`, `src/doc.jsx` | Programi i editor |
-| `src/nutrition.jsx`, `src/foods.js`, `src/files.js`, `src/pdf.js` | Namirnice sa uređaja, uvoz izveštaja |
-| `src/meals.jsx`, `src/meals-data.js` | Planovi ishrane: biblioteka, builder, dodela klijentu |
-| `src/recipes.jsx` | Recepti: biblioteka sa kategorijama i stranica recepta |
-| `src/forms.jsx`, `src/forms-data.js` | Upitnici: builder, slanje, odgovori, popunjavanje kod klijenta |
-| `src/goods.jsx`, `src/goods-data.js` | Prirodni proizvodi i „Moj dom“ (trenutno isključeno) |
-| `src/features.js` | Prekidači za uključivanje i isključivanje modula |
-| `scripts/icons.mjs` | Izdvaja korišćene ikonice pre pokretanja |
+| `clients`, `admins` | Klijenti i administratori |
+| `checkups` | Pregledi: unos, prikaz, istorija, grafikon napretka |
+| `care-plan` | Plan sa pregleda (programi, preparati) i lista preparata |
+| `programs` | Programi i editor dokumenta (TipTap) |
+| `nutrition` | Lista namirnica sa uređaja, uvoz izveštaja |
+| `meal-plans` | Planovi ishrane: biblioteka, builder, dodela klijentu |
+| `recipes` | Recepti: biblioteka, stranica recepta, prilagođavanje klijentu |
+| `questionnaires` | Upitnici: builder, slanje, odgovori, popunjavanje |
+| `portal` | Klijentski prostor |
+| `goods` | Prirodni proizvodi (trenutno isključeno) |
+
+Pravila: feature drugom featureu pristupa samo preko njegovog `index.ts` (osim `seed.ts`),
+`shared` ne zavisi ni od `features` ni od `app`, a tipovi koji se koriste u više featurea idu u `src/types`.
+`scripts/icons.mjs` pre pokretanja izdvaja korišćene ikonice u `src/shared/icons/icons.gen.ts`.
 
 ## Odluke
 
@@ -62,7 +77,7 @@ danas šalje u PDF-u, uz pravila „Svaki dan“ i recepte.
 Prva verzija izlazi bez modula „Prirodni proizvodi“ (admin katalog i klijentski „Moj dom“),
 da bi MVP bio manji i brže stigao do korisnika. Modul će nam trebati kasnije, pa kod nije obrisan.
 
-- Isključen je prekidačem `GOODS = false` u `src/features.js`.
+- Isključen je prekidačem `GOODS = false` u `src/shared/config/features.ts`.
 - Kad je isključen, nema ga u meniju, rute `#proizvodi` i `#portal-dom` se ne otvaraju,
   a proizvodi se ne nude i ne prikazuju u planu sa pregleda.
 - Podaci (katalog i proizvodi već dodati na preglede) ostaju sačuvani.

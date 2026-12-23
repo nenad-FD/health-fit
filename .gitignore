@@ -1,5 +1,5 @@
 node_modules
 dist
-src/icons.gen.js
+src/shared/icons/icons.gen.ts
 .vercel
 .env*
