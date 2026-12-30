@@ -1,4 +1,4 @@
-# Health & Fit: prototip
+# Pure Health: prototip
 
 React 19, TypeScript (strict), MUI 7, MUI X (grafikon, datumi), TipTap 3, Vite.
 

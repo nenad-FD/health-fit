@@ -1,3 +1,4 @@
+export { BrandMark } from './BrandMark';
 export { Confirm } from './Confirm';
 export { DateField } from './DateField';
 export { Delta } from './Delta';

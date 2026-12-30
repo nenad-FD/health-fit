@@ -7,14 +7,14 @@ import { isActive, roleOf, ROLES } from '@/app/layout/roles';
 import { full } from '@/shared/lib/format';
 import { go } from '@/shared/store/router';
 import { useStore } from '@/shared/store/store';
-import { Face, Icon, Label } from '@/shared/ui';
+import { BrandMark, Face, Icon, Label } from '@/shared/ui';
 import type { ReactNode } from 'react';
 import type { Role } from './roles';
 
 const Logo = () => (
   <Stack direction="row" component="a" href="#klijenti" sx={{ alignItems: 'center', gap: 1.25, textDecoration: 'none', color: 'text.primary' }}>
-    <Box component="svg" viewBox="0 0 40 40" aria-hidden sx={{ width: 36, height: 36 }}><rect width="40" height="40" rx="11" fill="#00A76F" /><path d="M20 32S7.5 24.5 7.5 16.2A6.7 6.7 0 0 1 20 12.9a6.7 6.7 0 0 1 12.5 3.3C32.5 24.5 20 32 20 32z" fill="#fff" /><path d="M11.5 20.5h4.2l2.4-5 3.6 9 2.3-4h4.5" fill="none" stroke="#007867" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></Box>
-    <Typography sx={{ fontFamily: 'Barlow', fontWeight: 800, fontSize: 24, lineHeight: 1, whiteSpace: 'nowrap' }}>Health &amp; Fit</Typography>
+    <BrandMark />
+    <Typography sx={{ fontFamily: 'Barlow', fontWeight: 800, fontSize: 24, lineHeight: 1, whiteSpace: 'nowrap', letterSpacing: '-0.01em' }}>Pure<Box component="span" sx={{ color: (th) => th.palette.mode === 'dark' ? 'primary.light' : 'primary.main' }}>Health</Box></Typography>
   </Stack>
 );
 function Nav({ role, route, close }: { role: Role; route: string; close: () => void }) {
