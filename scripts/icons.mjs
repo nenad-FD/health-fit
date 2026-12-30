@@ -12,4 +12,5 @@ for (const f of files) {
     else out[`${set}:${name}`] = set === 'ph' ? `<g transform="scale(.09375)">${ic.body}</g>` : ic.body;
   }
 }
+fs.mkdirSync('src/shared/icons', { recursive: true });
 fs.writeFileSync(OUT, 'const icons: Record<string, string> = ' + JSON.stringify(out, null, 1) + ';\nexport default icons;\n');
